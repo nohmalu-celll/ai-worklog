@@ -1,9 +1,10 @@
 {{ with .GetTerms "series" }}{{ range . }}
 <nav class="series-nav">
-  <strong>연재: <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></strong>
+  <p class="cat">연재</p>
+  <a class="series-name" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
   <ol>
   {{ range .Pages.ByParam "seriesOrder" }}
-    <li>{{ if eq .RelPermalink $.RelPermalink }}<span>{{ .Title }}</span>{{ else }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</li>
+    <li{{ if eq .RelPermalink $.RelPermalink }} class="now"{{ end }}>{{ if eq .RelPermalink $.RelPermalink }}<span>{{ .Title }}</span>{{ else }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</li>
   {{ end }}
   </ol>
 </nav>

@@ -1,17 +1,38 @@
 {{ define "main" }}
-<section class="intro">
-  <h1>{{ site.Title }}</h1>
-  <p>{{ site.Params.description }}</p>
+<section class="hero">
+  <div class="bar hero-in">
+    <div class="hero-copy">
+      <p class="kicker">작업 일지</p>
+      <h1>AI와 함께 만들고,<br><em class="hl">실패까지</em> 기록합니다.</h1>
+      <p class="lead">잘된 결과만 남기지 않습니다. 무엇을 시도했고, 어디서 틀렸고, 다음에 무엇을 바꿨는지 그대로 적습니다.</p>
+      <div class="hero-cta">
+        <a class="btn" href="{{ (site.GetPage "/series").RelPermalink }}">연재 보기</a>
+        <a class="btn ghost" href="{{ (site.GetPage "/about").RelPermalink }}">이 블로그는</a>
+      </div>
+    </div>
+    <div class="log" aria-hidden="true">
+      <div class="log-head"><i></i><i></i><i></i><span>worklog.md</span></div>
+      <ol>
+        <li><span class="st try">시도</span><span>아이디어를 세우고 AI와 함께 만든다</span></li>
+        <li><span class="st check">검증</span><span>다른 AI가 결과를 다시 따져 본다</span></li>
+        <li><span class="st fail">실패</span><span>틀린 곳을 찾으면 숨기지 않는다</span></li>
+        <li><span class="st learn">배움</span><span>이유를 적고 다음 시도에 반영한다</span></li>
+        <li class="cursor"><span class="st next">다음</span><span>기록은 계속된다<b>▍</b></span></li>
+      </ol>
+    </div>
+  </div>
 </section>
 
-<section>
-  <h2 class="section-title">연재</h2>
+<section class="bar block">
+  <div class="block-head"><h2>연재</h2><a href="{{ (site.GetPage "/series").RelPermalink }}">전체 →</a></div>
   {{ partial "series-list.html" . }}
 </section>
 
-<section>
-  <h2 class="section-title">최근 글</h2>
+<section class="bar block">
+  <div class="block-head"><h2>최근 기록</h2><a href="{{ (site.GetPage "/posts").RelPermalink }}">전체 →</a></div>
   {{ $posts := where site.RegularPages "Section" "posts" }}
-  {{ range first 10 $posts }}{{ partial "post-card.html" . }}{{ else }}<p class="empty">첫 글을 준비하고 있습니다.</p>{{ end }}
+  <div class="entries">
+  {{ range first 8 $posts }}{{ partial "post-card.html" . }}{{ else }}<p class="empty">첫 기록을 준비하고 있습니다.</p>{{ end }}
+  </div>
 </section>
 {{ end }}

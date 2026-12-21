@@ -1,5 +1,11 @@
-<article class="card">
-  <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-  {{ partial "post-meta.html" . }}
-  <p>{{ .Description | default .Summary | plainify | truncate 140 }}</p>
+<article class="entry">
+  <time class="entry-date" datetime="{{ .Date.Format "2006-01-02" }}"><b>{{ .Date.Format "02" }}</b><span>{{ .Date.Format "2006.01" }}</span></time>
+  <div class="entry-body">
+    <div class="entry-tags">
+      {{ with .GetTerms "series" }}{{ range . }}<span class="series-tag">{{ .LinkTitle }}{{ with $.Params.seriesOrder }} · {{ . }}편{{ end }}</span>{{ end }}{{ end }}
+      {{ if .Draft }}<span class="badge">초안</span>{{ end }}
+    </div>
+    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    <p>{{ .Description | default .Summary | plainify | truncate 120 }}</p>
+  </div>
 </article>

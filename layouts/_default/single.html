@@ -1,11 +1,23 @@
 {{ define "main" }}
 <article class="post">
-  <h1>{{ .Title }}</h1>
-  {{ partial "post-meta.html" . }}
-  {{ if .Params.investDisclaimer }}{{ partial "invest-disclaimer.html" . }}{{ end }}
-  {{ if .Params.coupangDisclosure }}{{ partial "coupang-disclosure.html" . }}{{ end }}
-  <div class="content">{{ .Content }}</div>
-  {{ partial "series-nav.html" . }}
-  {{ with .GetTerms "tags" }}<p class="tags">{{ range . }}<a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a> {{ end }}</p>{{ end }}
+  <header class="post-head">
+    <div class="bar narrow">
+      {{ with .GetTerms "series" }}{{ range . }}<a class="series-tag" href="{{ .RelPermalink }}">{{ .LinkTitle }}{{ with $.Params.seriesOrder }} · {{ . }}편{{ end }}</a>{{ end }}{{ end }}
+      <h1>{{ .Title }}</h1>
+      {{ with .Description }}<p class="lead">{{ . }}</p>{{ end }}
+      {{ partial "post-meta.html" . }}
+    </div>
+  </header>
+  <div class="bar narrow">
+    {{ if .Params.investDisclaimer }}{{ partial "invest-disclaimer.html" . }}{{ end }}
+    {{ if .Params.coupangDisclosure }}{{ partial "coupang-disclosure.html" . }}{{ end }}
+    <div class="content">{{ .Content }}</div>
+    {{ with .GetTerms "tags" }}<p class="tags">{{ range . }}<a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>{{ end }}</p>{{ end }}
+    {{ partial "series-nav.html" . }}
+    <nav class="pager">
+      {{ with .PrevInSection }}<a class="prev" href="{{ .RelPermalink }}"><small>이전 글</small>{{ .Title }}</a>{{ end }}
+      {{ with .NextInSection }}<a class="next" href="{{ .RelPermalink }}"><small>다음 글</small>{{ .Title }}</a>{{ end }}
+    </nav>
+  </div>
 </article>
 {{ end }}

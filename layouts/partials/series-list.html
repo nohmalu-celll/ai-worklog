@@ -2,11 +2,20 @@
 {{ range hugo.Data.series }}
   {{ $term := site.GetPage (printf "/series/%s" (.name | anchorize)) }}
   {{ if not $term }}{{ $term = site.GetPage (printf "/series/%s" .name) }}{{ end }}
-  <div class="series-card">
-    <span class="cat">{{ .category }}</span>
-    <h3>{{ if $term }}<a href="{{ $term.RelPermalink }}">{{ .name }}</a>{{ else }}{{ .name }}{{ end }}</h3>
+  {{ $n := 0 }}{{ with $term }}{{ $n = len .Pages }}{{ end }}
+  <a class="series-card" {{ with $term }}href="{{ .RelPermalink }}"{{ end }}>
+    <div class="series-top">
+      <span class="cat">{{ .category }}</span>
+      <span class="count">{{ if $n }}<b>{{ $n }}</b>편{{ else }}{{ .status }}{{ end }}</span>
+    </div>
+    <h3>{{ .name }}</h3>
     <p>{{ .summary }}</p>
-    <p class="meta">{{ if $term }}{{ len $term.Pages }}편{{ else }}{{ .status }}{{ end }}</p>
-  </div>
+    <span class="more">{{ if $n }}연재 보기 →{{ else }}첫 편 준비 중{{ end }}</span>
+  </a>
 {{ end }}
+  <div class="series-card ghost">
+    <span class="cat">다음 주제</span>
+    <h3>새 작업이 생기면 여기에</h3>
+    <p>AI로 만드는 다른 작업도 주제별 연재로 이어 갑니다.</p>
+  </div>
 </div>

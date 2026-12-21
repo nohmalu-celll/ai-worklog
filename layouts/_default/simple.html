@@ -1,6 +1,6 @@
 {{ define "main" }}
 <article class="post">
-  <h1>{{ .Title }}</h1>
-  <div class="content">{{ .Content }}</div>
+  <header class="post-head"><div class="bar narrow"><h1>{{ .Title }}</h1></div></header>
+  <div class="bar narrow"><div class="content">{{ .Content }}</div></div>
 </article>
 {{ end }}

@@ -1,11 +1,17 @@
 {{ define "main" }}
-<h1>{{ cond (eq .Data.Plural "series") "연재" "주제" }}</h1>
-{{ if eq .Data.Plural "series" }}
+{{ $isSeries := eq .Data.Plural "series" }}
+<header class="page-head"><div class="bar">
+  <p class="kicker">{{ if $isSeries }}순서대로 읽는 묶음{{ else }}둘러보기{{ end }}</p>
+  <h1>{{ if $isSeries }}연재{{ else if eq .Data.Plural "tags" }}태그{{ else }}주제{{ end }}</h1>
+</div></header>
+<section class="bar block">
+{{ if $isSeries }}
   {{ partial "series-list.html" . }}
 {{ else }}
-  <ul class="terms">
-  {{ range .Data.Terms.ByCount }}<li><a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a> <span class="meta">{{ .Count }}편</span></li>
-  {{ else }}<li class="empty">아직 글이 없습니다.</li>{{ end }}
-  </ul>
+  <div class="term-grid">
+  {{ range .Data.Terms.ByCount }}<a class="term" href="{{ .Page.RelPermalink }}"><span>{{ .Page.Title }}</span><b>{{ .Count }}</b></a>
+  {{ else }}<p class="empty">아직 글이 없습니다.</p>{{ end }}
+  </div>
 {{ end }}
+</section>
 {{ end }}
