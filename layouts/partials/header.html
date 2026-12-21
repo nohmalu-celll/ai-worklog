@@ -1,3 +1,4 @@
+{{ partial "banner.html" . }}
 <header class="site-header">
   <div class="bar">
     <a class="brand" href="{{ "/" | relURL }}">
@@ -6,7 +7,7 @@
     </a>
     <nav>
       {{ $cur := . }}
-      {{ range site.Menus.main }}<a href="{{ .URL }}"{{ if or ($cur.IsMenuCurrent "main" .) ($cur.HasMenuCurrent "main" .) }} aria-current="page"{{ end }}>{{ .Name }}</a>{{ end }}
+      {{ range partial "menu-items.html" . }}<a href="{{ .url }}"{{ if or (eq $cur.RelPermalink .url) (and (ne .url "/") (hasPrefix $cur.RelPermalink .url)) }} aria-current="page"{{ end }}>{{ .name }}</a>{{ end }}
     </nav>
   </div>
 </header>

@@ -1,0 +1,22 @@
+# 사이트 설정 — 관리자 페이지 > 설정 > 사이트 설정에서 고친다.
+# 색·배치·구조는 코드(static/css, layouts)에서 관리한다.
+hero:
+  kicker: "작업 일지"
+  title: "AI와 함께 만들고,"
+  highlight: "실패까지"
+  titleAfter: "기록합니다."
+  lead: "잘된 결과만 남기지 않습니다. 무엇을 시도했고, 어디서 틀렸고, 다음에 무엇을 바꿨는지 그대로 적습니다."
+  primaryLabel: "연재 보기"
+  secondaryLabel: "이 블로그는"
+featuredSeries: "100만 원으로 AI 퀀트 만들기"
+pinned: []
+banner:
+  enabled: false
+  text: ""
+  link: ""
+menu:
+  - { name: "글 목록", page: "posts" }
+  - { name: "연재", page: "series" }
+  - { name: "주제", page: "categories" }
+  - { name: "소개", page: "about" }
+social: []

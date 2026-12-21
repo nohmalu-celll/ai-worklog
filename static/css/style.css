@@ -75,8 +75,8 @@ nav a[aria-current]{color:var(--ink);background:var(--soft)}
 .series-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px}
 .series-card{display:flex;flex-direction:column;gap:6px;padding:22px 22px 20px;border-radius:var(--r);background:var(--soft);color:var(--ink);border:1px solid var(--line);transition:transform .15s,box-shadow .15s}
 a.series-card[href]:hover{text-decoration:none;transform:translateY(-2px);box-shadow:0 14px 30px -18px #0005}
-.series-card:first-child{background:linear-gradient(140deg,#2a1d6b,#16205a 60%,#0f1a45);border-color:#6d5bd0;color:var(--ink);box-shadow:0 0 0 1px #9d7bff33,0 18px 40px -20px #9d7bff88}
-.series-card:first-child .cat{color:var(--hi)}.series-card:first-child p,.series-card:first-child .count{color:#d6d2ff}.series-card:first-child .more{color:var(--hi)}
+.series-card.featured{background:linear-gradient(140deg,#2a1d6b,#16205a 60%,#0f1a45);border-color:#6d5bd0;color:var(--ink);box-shadow:0 0 0 1px #9d7bff33,0 18px 40px -20px #9d7bff88}
+.series-card.featured .cat{color:var(--hi)}.series-card.featured p,.series-card.featured .count{color:#d6d2ff}.series-card.featured .more{color:var(--hi)}
 .series-top{display:flex;justify-content:space-between;align-items:center}
 .cat{font-size:.82rem;font-weight:700;color:var(--sub)}
 .count{font-size:.85rem;color:var(--sub)}.count b{font-size:1.3rem;margin-right:2px}
@@ -221,3 +221,9 @@ a.series-card[href]:hover{text-decoration:none;transform:translateY(-2px);box-sh
 .thumb{float:right;width:120px;aspect-ratio:16/10;object-fit:cover;border-radius:10px;margin:0 0 8px 16px;border:1px solid var(--line)}
 .comments{margin-top:48px}.comments h2{font-size:1.2rem}
 @media (max-width:560px){.thumb{width:84px}}
+
+/* 공지 배너 */
+.banner{display:block;background:linear-gradient(90deg,#2a1d6b,#3b2a8f);color:#f3f0ff;text-align:center;font-size:.92rem;font-weight:600;padding:9px 16px}
+a.banner:hover{text-decoration:none;color:#fff}
+.banner b{color:var(--hi);margin-left:6px}
+.pinned .entry{border-color:#3a3780}

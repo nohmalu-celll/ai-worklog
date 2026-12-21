@@ -66,6 +66,59 @@ collections:
   - name: settings
     label: 설정
     files:
+      - name: site
+        label: 사이트 설정
+        file: data/site.yaml
+        fields:
+          - name: hero
+            label: 첫 화면 문구
+            widget: object
+            fields:
+              - { name: kicker, label: "작은 머리말", widget: string, required: false }
+              - { name: title, label: "제목 첫 줄", widget: string }
+              - { name: highlight, label: "제목 둘째 줄 강조어 (노란 글씨)", widget: string, required: false }
+              - { name: titleAfter, label: "제목 둘째 줄 나머지", widget: string, required: false }
+              - { name: lead, label: "소개 문장", widget: text, required: false }
+              - { name: primaryLabel, label: "노란 버튼 글자", widget: string, default: "연재 보기" }
+              - { name: secondaryLabel, label: "테두리 버튼 글자", widget: string, default: "이 블로그는" }
+          - name: featuredSeries
+            label: 홈에 강조할 연재
+            widget: relation
+            collection: settings
+            file: series
+            search_fields: ["series.*.name"]
+            value_field: "series.*.name"
+            display_fields: ["series.*.name"]
+            required: false
+          - name: pinned
+            label: "추천 글 (홈 맨 위에 고정, 순서대로)"
+            widget: relation
+            collection: posts
+            search_fields: [title]
+            value_field: "{{slug}}"
+            display_fields: [title]
+            multiple: true
+            required: false
+          - name: banner
+            label: 상단 공지 배너
+            widget: object
+            fields:
+              - { name: enabled, label: 켜기, widget: boolean, default: false }
+              - { name: text, label: 문구, widget: string, required: false }
+              - { name: link, label: "링크 (선택)", widget: string, required: false }
+          - name: menu
+            label: "메뉴 (끌어서 순서 변경)"
+            widget: list
+            fields:
+              - { name: name, label: 이름, widget: string }
+              - { name: page, label: 연결할 곳, widget: select, options: [{ label: 글 목록, value: posts }, { label: 연재, value: series }, { label: 주제, value: categories }, { label: 태그, value: tags }, { label: 소개, value: about }] }
+          - name: social
+            label: "소셜 링크 (바닥글)"
+            widget: list
+            required: false
+            fields:
+              - { name: name, label: "이름 (예: Threads)", widget: string }
+              - { name: url, label: 주소, widget: string }
       - name: series
         label: 연재 목록
         file: data/series.yaml

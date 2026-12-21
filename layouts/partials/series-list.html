@@ -1,9 +1,14 @@
 <div class="series-grid">
-{{ range hugo.Data.series.series }}
+{{ $all := hugo.Data.series.series }}
+{{ $feat := hugo.Data.site.featuredSeries }}
+{{ $ordered := slice }}
+{{ range $all }}{{ if eq .name $feat }}{{ $ordered = $ordered | append . }}{{ end }}{{ end }}
+{{ range $all }}{{ if ne .name $feat }}{{ $ordered = $ordered | append . }}{{ end }}{{ end }}
+{{ range $i, $s := $ordered }}{{ with $s }}
   {{ $term := site.GetPage (printf "/series/%s" (.name | anchorize)) }}
   {{ if not $term }}{{ $term = site.GetPage (printf "/series/%s" .name) }}{{ end }}
   {{ $n := 0 }}{{ with $term }}{{ $n = len .Pages }}{{ end }}
-  <a class="series-card" {{ with $term }}href="{{ .RelPermalink }}"{{ end }}>
+  <a class="series-card{{ if and (eq $i 0) (eq .name $feat) }} featured{{ end }}" {{ with $term }}href="{{ .RelPermalink }}"{{ end }}>
     <div class="series-top">
       <span class="cat">{{ .category }}</span>
       <span class="count">{{ if $n }}<b>{{ $n }}</b>편{{ else }}{{ .status }}{{ end }}</span>
@@ -12,7 +17,7 @@
     <p>{{ .summary }}</p>
     <span class="more">{{ if $n }}연재 보기 →{{ else }}첫 편 준비 중{{ end }}</span>
   </a>
-{{ end }}
+{{ end }}{{ end }}
   <div class="series-card ghost">
     <span class="cat">다음 주제</span>
     <h3>새 작업이 생기면 여기에</h3>

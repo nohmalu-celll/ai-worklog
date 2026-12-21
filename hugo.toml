@@ -40,23 +40,7 @@ hasCJKLanguage = true
 [permalinks]
   posts = "/posts/:year/:month/:slug/"
 
-[menus]
-  [[menus.main]]
-    name = "글 목록"
-    pageRef = "/posts"
-    weight = 10
-  [[menus.main]]
-    name = "연재"
-    pageRef = "/series"
-    weight = 20
-  [[menus.main]]
-    name = "주제"
-    pageRef = "/categories"
-    weight = 30
-  [[menus.main]]
-    name = "소개"
-    pageRef = "/about"
-    weight = 40
+# 메뉴는 data/site.yaml (관리자 > 설정 > 사이트 설정)에서 관리한다.
 
 [markup.goldmark.renderer]
   unsafe = false

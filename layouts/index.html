@@ -4,17 +4,27 @@
   {{ partial "lamp.html" . }}
   <div class="bar hero-in">
     <div class="hero-copy">
-      <p class="kicker">작업 일지</p>
-      <h1>AI와 함께 만들고,<br><em class="hl">실패까지</em> 기록합니다.</h1>
-      <p class="lead">잘된 결과만 남기지 않습니다. 무엇을 시도했고, 어디서 틀렸고, 다음에 무엇을 바꿨는지 그대로 적습니다.</p>
+      {{ $h := hugo.Data.site.hero }}
+      {{ with $h.kicker }}<p class="kicker">{{ . }}</p>{{ end }}
+      <h1>{{ $h.title }}<br>{{ with $h.highlight }}<em class="hl">{{ . }}</em> {{ end }}{{ $h.titleAfter }}</h1>
+      {{ with $h.lead }}<p class="lead">{{ . }}</p>{{ end }}
       <div class="hero-cta">
-        <a class="btn" href="{{ (site.GetPage "/series").RelPermalink }}">연재 보기</a>
-        <a class="btn ghost" href="{{ (site.GetPage "/about").RelPermalink }}">이 블로그는</a>
+        <a class="btn" href="{{ (site.GetPage "/series").RelPermalink }}">{{ $h.primaryLabel | default "연재 보기" }}</a>
+        <a class="btn ghost" href="{{ (site.GetPage "/about").RelPermalink }}">{{ $h.secondaryLabel | default "이 블로그는" }}</a>
       </div>
     </div>
     {{ partial "hero-art.html" . }}
   </div>
 </section>
+
+{{ $pinned := slice }}
+{{ range hugo.Data.site.pinned }}{{ $n := . }}{{ range where site.RegularPages "Section" "posts" }}{{ if or (eq .File.ContentBaseName $n) (eq .Slug $n) }}{{ $pinned = $pinned | append . }}{{ end }}{{ end }}{{ end }}
+{{ with $pinned }}
+<section class="bar block">
+  <div class="block-head"><h2>추천 글</h2></div>
+  <div class="pinned">{{ range . }}{{ partial "post-card.html" . }}{{ end }}</div>
+</section>
+{{ end }}
 
 <section class="bar block">
   <div class="block-head"><h2>연재</h2><a href="{{ (site.GetPage "/series").RelPermalink }}">전체 →</a></div>

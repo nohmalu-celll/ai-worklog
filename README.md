@@ -10,9 +10,10 @@ AI와 함께 무언가를 만들고, 실패까지 기록하는 작업 일지.
 | `content/posts/` | 글. 파일 하나 = 글 하나 (마크다운) |
 | `content/about.md` | 소개 페이지 |
 | `data/series.yaml` | 연재 목록(글이 없어도 '연재' 페이지에 표시) |
+| `data/site.yaml` | 첫 화면 문구, 강조 연재, 추천 글, 공지 배너, 메뉴, 소셜 링크 |
 | `layouts/partials/invest-disclaimer.html` | '투자 권유 아님' 문구 (운영원칙 §3, 세 문장) |
 | `layouts/partials/coupang-disclosure.html` | 쿠팡 파트너스 대가성 문구 |
-| `hugo.toml` | 사이트 설정 (제목, 닉네임, 메뉴, 분류, 검색·분석 ID) |
+| `hugo.toml` | 사이트 설정 (제목, 닉네임, 분류, 검색·분석 ID) |
 | `static/admin/` | 관리자 페이지 (Sveltia CMS) |
 | `static/images/og-default.png` | 공유 미리보기 기본 그림 |
 | `.github/workflows/pages.yml` | main에 올리면 자동 빌드·배포 |
@@ -72,7 +73,9 @@ coupangDisclosure: false    # 쿠팡 파트너스 링크가 있으면 true
 **쓰는 흐름**
 - 블로그 담당 AI가 초안을 `draft: true`로 넣어 둔다 → 관리자에서 읽고 고친다 → "초안" 스위치를 끄고 저장하면 발행.
 - **예약 발행**: "예약 발행일"을 미래로 정하고 초안을 끄면, 그 시각 이후 3시간 안에 자동 공개된다.
-- 연재 목록, 소개 페이지는 "설정"에서 고친다. 새 주제는 `static/admin/config.yml`의 categories options에 추가.
+- "설정 > 사이트 설정"에서 고칠 수 있는 것: 첫 화면 문구, 홈에 강조할 연재, 추천(고정) 글, 상단 공지 배너, 메뉴 이름·순서, 소셜 링크.
+- 색·배치·구조는 코드(`static/css/style.css`, `layouts/`)에서 관리한다. 사이트 일관성을 위해 관리자 화면에는 넣지 않았다.
+- 연재 목록, 소개 페이지도 "설정"에서 고친다. 새 주제는 `static/admin/config.yml`의 categories options에 추가.
 
 ## 검색·공유·분석 설정
 

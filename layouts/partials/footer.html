@@ -5,7 +5,8 @@
       <p>{{ site.Params.description }}</p>
     </div>
     <div class="foot-links">
-      {{ range site.Menus.main }}<a href="{{ .URL }}">{{ .Name }}</a>{{ end }}
+      {{ range partial "menu-items.html" . }}<a href="{{ .url }}">{{ .name }}</a>{{ end }}
+      {{ range hugo.Data.site.social }}<a href="{{ .url }}" rel="me noopener" target="_blank">{{ .name }}</a>{{ end }}
       <a href="{{ "index.xml" | relURL }}">RSS</a>
     </div>
   </div>

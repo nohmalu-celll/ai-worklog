@@ -1,0 +1,4 @@
+{{/* 메뉴: data/site.yaml 의 menu (관리자에서 이름·순서 변경). page = posts / series / categories / tags / about */}}
+{{ $items := slice }}
+{{ range hugo.Data.site.menu }}{{ $m := . }}{{ with site.GetPage (printf "/%s" $m.page) }}{{ $items = $items | append (dict "name" $m.name "url" .RelPermalink) }}{{ end }}{{ end }}
+{{ return $items }}
