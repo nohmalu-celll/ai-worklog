@@ -6,6 +6,7 @@
       {{ if .Draft }}<span class="badge">초안</span>{{ end }}
     </div>
     <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    {{ with .Params.image }}<img class="thumb" src="{{ relURL (strings.TrimPrefix "/" .) }}" alt="" loading="lazy">{{ end }}
     <p>{{ .Description | default .Summary | plainify | truncate 120 }}</p>
   </div>
 </article>

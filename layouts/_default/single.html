@@ -9,11 +9,13 @@
     </div>
   </header>
   <div class="bar narrow">
+    {{ with .Params.image }}<img class="cover" src="{{ relURL (strings.TrimPrefix "/" .) }}" alt="">{{ end }}
     {{ if .Params.investDisclaimer }}{{ partial "invest-disclaimer.html" . }}{{ end }}
     {{ if .Params.coupangDisclosure }}{{ partial "coupang-disclosure.html" . }}{{ end }}
     <div class="content">{{ .Content }}</div>
     {{ with .GetTerms "tags" }}<p class="tags">{{ range . }}<a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>{{ end }}</p>{{ end }}
     {{ partial "series-nav.html" . }}
+    {{ partial "comments.html" . }}
     <nav class="pager">
       {{ with .PrevInSection }}<a class="prev" href="{{ .RelPermalink }}"><small>이전 글</small>{{ .Title }}</a>{{ end }}
       {{ with .NextInSection }}<a class="next" href="{{ .RelPermalink }}"><small>다음 글</small>{{ .Title }}</a>{{ end }}

@@ -1,0 +1,10 @@
+{{/* 구조화 데이터 (검색엔진이 글 정보를 이해하도록) */}}
+{{ if .IsHome }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "WebSite" "name" site.Title "url" site.Home.Permalink "description" site.Params.description "inLanguage" "ko-KR" | jsonify | safeJS }}</script>
+{{ else if .IsPage }}
+{{ $img := .Params.image | default site.Params.ogImage }}
+{{ $author := dict "@type" "Person" "name" (site.Params.author | default site.Title) }}
+{{ $d := dict "@context" "https://schema.org" "@type" "BlogPosting" "headline" .Title "description" (.Description | default (.Summary | plainify | truncate 150)) "datePublished" (.PublishDate.Format "2006-01-02T15:04:05Z07:00") "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00") "mainEntityOfPage" .Permalink "url" .Permalink "image" (absURL (strings.TrimPrefix "/" $img)) "author" $author "publisher" (dict "@type" "Organization" "name" site.Title) "inLanguage" "ko-KR" }}
+{{ with .GetTerms "series" }}{{ $d = merge $d (dict "isPartOf" (dict "@type" "CreativeWorkSeries" "name" (index . 0).LinkTitle)) }}{{ end }}
+<script type="application/ld+json">{{ $d | jsonify | safeJS }}</script>
+{{ end }}

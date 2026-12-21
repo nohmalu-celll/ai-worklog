@@ -1,0 +1,6 @@
+{{/* 방문 분석: 공개 빌드(hugo, production)에서만 켜진다. 미리보기(hugo server)에서는 꺼짐. */}}
+{{ if hugo.IsProduction }}
+{{ with site.Params.cloudflareAnalyticsToken }}<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ . }}"}'></script>{{ end }}
+{{ with site.Params.ga4Id }}<script async src="https://www.googletagmanager.com/gtag/js?id={{ . }}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','{{ . }}');</script>{{ end }}
+{{ end }}

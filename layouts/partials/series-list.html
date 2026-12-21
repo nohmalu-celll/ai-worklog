@@ -1,5 +1,5 @@
 <div class="series-grid">
-{{ range hugo.Data.series }}
+{{ range hugo.Data.series.series }}
   {{ $term := site.GetPage (printf "/series/%s" (.name | anchorize)) }}
   {{ if not $term }}{{ $term = site.GetPage (printf "/series/%s" .name) }}{{ end }}
   {{ $n := 0 }}{{ with $term }}{{ $n = len .Pages }}{{ end }}

@@ -1,0 +1,87 @@
+# 관리자 페이지(/admin) 설정 — Sveltia CMS
+# 로그인: "Sign In with Token" → GitHub 개인 토큰(이 저장소만, Contents 읽기·쓰기) 붙여 넣기
+backend:
+  name: github
+  repo: nohmalu-celll/ai-worklog
+  branch: main
+  commit_messages:
+    create: "글 추가: {{slug}}"
+    update: "글 수정: {{slug}}"
+    delete: "글 삭제: {{slug}}"
+    uploadMedia: "이미지 추가: {{path}}"
+    deleteMedia: "이미지 삭제: {{path}}"
+
+site_url: https://nohmalu-celll.github.io/ai-worklog/
+display_url: https://nohmalu-celll.github.io/ai-worklog/
+
+media_folder: static/images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: posts
+    label: 글
+    label_singular: 글
+    folder: content/posts
+    create: true
+    extension: md
+    format: yaml-frontmatter
+    slug: "{{slug}}"
+    summary: "{{title}}"
+    sortable_fields: [date, title]
+    view_filters:
+      - { label: 초안, field: draft, pattern: true }
+      - { label: 발행됨, field: draft, pattern: false }
+    fields:
+      - { name: title, label: 제목, widget: string }
+      - { name: slug, label: "주소 이름 (영문, 예: quant-01-start)", widget: string, required: false, pattern: ['^[a-z0-9-]*$', '영문 소문자, 숫자, - 만 쓸 수 있습니다'] }
+      - { name: description, label: "요약 (검색 결과·공유 미리보기에 나옴, 80~150자)", widget: text, required: false }
+      - { name: draft, label: "초안 (켜 두면 공개 사이트에 안 나옴)", widget: boolean, default: true }
+      - { name: date, label: 작성일, widget: datetime, format: "YYYY-MM-DDTHH:mm:ssZ" }
+      - { name: publishDate, label: "예약 발행일 (비우면 바로)", widget: datetime, format: "YYYY-MM-DDTHH:mm:ssZ", required: false }
+      - { name: image, label: "대표 이미지 (목록·공유 미리보기)", widget: image, required: false }
+      - name: categories
+        label: 주제
+        widget: select
+        multiple: true
+        options: ["AI 퀀트"]
+        default: ["AI 퀀트"]
+        hint: "새 주제는 이 설정 파일(static/admin/config.yml)의 options에 추가"
+      - name: series
+        label: 연재
+        widget: relation
+        collection: settings
+        file: series
+        search_fields: ["series.*.name"]
+        value_field: "series.*.name"
+        display_fields: ["series.*.name"]
+        multiple: true
+        max: 1
+        required: false
+      - { name: seriesOrder, label: "연재 편 번호", widget: number, value_type: int, min: 0, required: false }
+      - { name: tags, label: "태그", widget: list, required: false, hint: "쉼표로 구분" }
+      - { name: investDisclaimer, label: "'투자 권유 아님' 문구 넣기 (투자 글은 반드시 켜기)", widget: boolean, default: true }
+      - { name: coupangDisclosure, label: "쿠팡 파트너스 문구 넣기 (제휴 링크가 있으면 반드시 켜기)", widget: boolean, default: false }
+      - { name: body, label: 본문, widget: markdown }
+
+  - name: settings
+    label: 설정
+    files:
+      - name: series
+        label: 연재 목록
+        file: data/series.yaml
+        fields:
+          - name: series
+            label: 연재
+            widget: list
+            fields:
+              - { name: name, label: 연재 이름, widget: string }
+              - { name: category, label: 주제, widget: string }
+              - { name: summary, label: 소개, widget: text }
+              - { name: status, label: "글이 없을 때 표시", widget: string, default: "준비 중" }
+      - name: about
+        label: 소개 페이지
+        file: content/about.md
+        fields:
+          - { name: title, label: 제목, widget: string }
+          - { name: layout, label: 레이아웃, widget: hidden, default: simple }
+          - { name: body, label: 본문, widget: markdown }

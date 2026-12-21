@@ -12,7 +12,9 @@ AI와 함께 무언가를 만들고, 실패까지 기록하는 작업 일지.
 | `data/series.yaml` | 연재 목록(글이 없어도 '연재' 페이지에 표시) |
 | `layouts/partials/invest-disclaimer.html` | '투자 권유 아님' 문구 (운영원칙 §3, 세 문장) |
 | `layouts/partials/coupang-disclosure.html` | 쿠팡 파트너스 대가성 문구 |
-| `hugo.toml` | 사이트 설정 (제목, 닉네임, 메뉴, 분류) |
+| `hugo.toml` | 사이트 설정 (제목, 닉네임, 메뉴, 분류, 검색·분석 ID) |
+| `static/admin/` | 관리자 페이지 (Sveltia CMS) |
+| `static/images/og-default.png` | 공유 미리보기 기본 그림 |
 | `.github/workflows/pages.yml` | main에 올리면 자동 빌드·배포 |
 
 분류는 세 가지다.
@@ -51,6 +53,41 @@ coupangDisclosure: false    # 쿠팡 파트너스 링크가 있으면 true
 > ⚠️ 이 저장소는 공개 저장소가 된다. **발행 전 초안, Drive 자료, 개인정보는 저장소에 올리지 않는다.**
 > `draft: true` 글도 저장소에는 보이므로, 초안은 Drive에서 다듬고 발행할 때만 여기에 넣는다.
 > (`content/posts/example-structure.md`는 구조 확인용 예시라 예외.)
+
+## 관리자 페이지 (/admin)
+
+[Sveltia CMS](https://github.com/sveltia/sveltia-cms)로 만든 관리자 화면. 서버도 비용도 없다. 휴대폰 브라우저에서도 된다.
+글을 저장하면 저장소에 커밋되고, 자동으로 사이트가 다시 만들어진다.
+
+주소: `https://nohmalu-celll.github.io/ai-worklog/admin/` (도메인 연결 후에는 `https://내도메인/admin/`)
+
+**로그인 준비 (한 번만)**
+1. GitHub → Settings → Developer settings → Personal access tokens → **Fine-grained tokens** → Generate new token
+2. Repository access: **Only select repositories → ai-worklog**
+3. Permissions → Repository permissions → **Contents: Read and write**
+4. 만료일은 90일 정도로. 만든 토큰을 복사해 둔다.
+5. `/admin/` 접속 → Sign In 버튼 옆 작은 화살표 → **Use Personal Access Token** → 붙여 넣기
+   (토큰은 그 브라우저에만 저장된다. 공용 PC에서는 쓰고 나서 로그아웃.)
+
+**쓰는 흐름**
+- 블로그 담당 AI가 초안을 `draft: true`로 넣어 둔다 → 관리자에서 읽고 고친다 → "초안" 스위치를 끄고 저장하면 발행.
+- **예약 발행**: "예약 발행일"을 미래로 정하고 초안을 끄면, 그 시각 이후 3시간 안에 자동 공개된다.
+- 연재 목록, 소개 페이지는 "설정"에서 고친다. 새 주제는 `static/admin/config.yml`의 categories options에 추가.
+
+## 검색·공유·분석 설정
+
+`hugo.toml`의 `[params]`에서 값만 채우면 켜진다. (빈칸이면 꺼짐)
+
+| 항목 | 넣을 값 | 어디서 받나 |
+|---|---|---|
+| `googleSiteVerification` | HTML 태그의 content 값 | Google Search Console → 속성 추가(URL 접두어) → HTML 태그 |
+| `naverSiteVerification` | HTML 태그의 content 값 | 네이버 서치어드바이저 → 사이트 등록 → HTML 태그 |
+| `cloudflareAnalyticsToken` | 토큰 | Cloudflare → Web Analytics → 사이트 추가 (무료, 쿠키 없음, 추천) |
+| `ga4Id` | `G-XXXXXXX` | Google Analytics 4 |
+| `[params.giscus]` | repo, repoId, category, categoryId | 저장소 공개 + Discussions 켜기 → <https://giscus.app> |
+
+이미 들어 있는 것: 사이트맵(`/sitemap.xml`), RSS(`/index.xml`), robots.txt, 글별 설명·공유 미리보기(OG) 이미지, 구조화 데이터(BlogPosting), 초안 noindex.
+검색 등록 후 두 콘솔에 사이트맵 주소를 제출한다.
 
 ## 내 컴퓨터에서 미리보기
 
