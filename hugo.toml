@@ -10,6 +10,11 @@ hasCJKLanguage = true
 
 [params]
   description = "AI와 함께 무언가를 만들고, 실패까지 기록하는 작업 일지"
+  # 홈 첫 화면 오른쪽 그림. 비워 두면 '작업 로그' 카드가 나온다.
+  # 쓸 때는 static/images/ 에 파일을 넣고 경로를 적는다. (사용 권한이 있는 이미지만)
+  heroImage = ""
+  heroImageAlt = ""
+  heroImageCaption = ""
   author = ""   # 닉네임을 정하면 적는다. 실명·명의는 쓰지 않는다.
 
 # 분류 구조
