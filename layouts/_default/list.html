@@ -1,0 +1,7 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+{{ .Content }}
+{{ $pages := .Pages }}
+{{ if eq .Data.Plural "series" }}{{ $pages = .Pages.ByParam "seriesOrder" }}{{ end }}
+{{ range $pages }}{{ partial "post-card.html" . }}{{ else }}<p class="empty">아직 글이 없습니다.</p>{{ end }}
+{{ end }}

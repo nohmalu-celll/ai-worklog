@@ -1,0 +1,49 @@
+# AI 작업일지 — Hugo 설정
+# baseURL은 GitHub Actions가 배포할 때 자동으로 채운다(github.io 주소 또는 개인 도메인).
+baseURL = "https://example.org/"
+locale = "ko-KR"
+defaultContentLanguage = "ko"
+title = "AI 작업일지"
+enableRobotsTXT = true
+summaryLength = 60
+hasCJKLanguage = true
+
+[params]
+  description = "AI와 함께 무언가를 만들고, 실패까지 기록하는 작업 일지"
+  author = ""   # 닉네임을 정하면 적는다. 실명·명의는 쓰지 않는다.
+
+# 분류 구조
+#  - categories: 큰 주제 (예: AI 퀀트, AI 도구, 일상 실험 …) — 블로그가 커져도 주제만 추가하면 된다.
+#  - series: 순서가 있는 연재 (예: 100만 원으로 AI 퀀트 만들기)
+#  - tags: 자유 키워드
+[taxonomies]
+  category = "categories"
+  series = "series"
+  tag = "tags"
+
+[permalinks]
+  posts = "/posts/:year/:month/:slug/"
+
+[menus]
+  [[menus.main]]
+    name = "글 목록"
+    pageRef = "/posts"
+    weight = 10
+  [[menus.main]]
+    name = "연재"
+    pageRef = "/series"
+    weight = 20
+  [[menus.main]]
+    name = "주제"
+    pageRef = "/categories"
+    weight = 30
+  [[menus.main]]
+    name = "소개"
+    pageRef = "/about"
+    weight = 40
+
+[markup.goldmark.renderer]
+  unsafe = false
+
+[outputs]
+  home = ["HTML", "RSS"]

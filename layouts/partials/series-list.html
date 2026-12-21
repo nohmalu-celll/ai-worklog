@@ -1,0 +1,12 @@
+<div class="series-grid">
+{{ range hugo.Data.series }}
+  {{ $term := site.GetPage (printf "/series/%s" (.name | anchorize)) }}
+  {{ if not $term }}{{ $term = site.GetPage (printf "/series/%s" .name) }}{{ end }}
+  <div class="series-card">
+    <span class="cat">{{ .category }}</span>
+    <h3>{{ if $term }}<a href="{{ $term.RelPermalink }}">{{ .name }}</a>{{ else }}{{ .name }}{{ end }}</h3>
+    <p>{{ .summary }}</p>
+    <p class="meta">{{ if $term }}{{ len $term.Pages }}편{{ else }}{{ .status }}{{ end }}</p>
+  </div>
+{{ end }}
+</div>

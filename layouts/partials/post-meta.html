@@ -1,0 +1,5 @@
+<div class="meta">
+  <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006. 1. 2." }}</time>
+  {{ with .GetTerms "categories" }}· {{ range . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a> {{ end }}{{ end }}
+  {{ if .Draft }}<span class="badge">초안</span>{{ end }}
+</div>
