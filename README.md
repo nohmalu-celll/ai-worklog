@@ -43,6 +43,13 @@ investDisclaimer: true      # 글 첫머리에 '투자 권유 아님' 문구 자
 coupangDisclosure: false    # 쿠팡 파트너스 링크가 있으면 true
 ```
 
+**문구 깜빡 방지**: 스위치를 꺼 두고 잊어도 아래 경우에는 문구가 자동으로 들어가고, 빌드 로그에 경고가 남는다.
+- 본문에 쿠팡 링크(`hugo.toml`의 `affiliateDomains`)가 있으면 → 쿠팡 파트너스 문구를 **글 맨 위**에
+- 주제가 `AI 퀀트`(`investCategories`)면 → 투자 권유 아님 문구를 그 아래에
+- 쿠팡 링크에는 `rel="sponsored nofollow"`와 "광고" 표시가 자동으로 붙는다.
+
+글 끝에는 "다음 기록도 받아 보세요" 안내가 붙는다. 사이트 설정의 소셜 링크에 Threads를 넣으면 Threads 버튼이 생기고, 없으면 RSS만 보인다.
+
 본문 중간에 문구를 직접 넣을 때는 단축코드를 쓴다.
 
 ```

@@ -10,11 +10,14 @@
   </header>
   <div class="bar narrow">
     {{ with .Params.image }}<img class="cover" src="{{ relURL (strings.TrimPrefix "/" .) }}" alt="">{{ end }}
-    {{ if .Params.investDisclaimer }}{{ partial "invest-disclaimer.html" . }}{{ end }}
-    {{ if .Params.coupangDisclosure }}{{ partial "coupang-disclosure.html" . }}{{ end }}
+    {{ $n := partial "notice-flags.html" . }}
+    {{/* 대가성 문구는 글 맨 위, 투자 문구는 그 다음 */}}
+    {{ if $n.coupang }}{{ partial "coupang-disclosure.html" . }}{{ end }}
+    {{ if $n.invest }}{{ partial "invest-disclaimer.html" . }}{{ end }}
     <div class="content">{{ .Content }}</div>
     {{ with .GetTerms "tags" }}<p class="tags">{{ range . }}<a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>{{ end }}</p>{{ end }}
     {{ partial "series-nav.html" . }}
+    {{ partial "follow.html" . }}
     {{ partial "comments.html" . }}
     <nav class="pager">
       {{ with .PrevInSection }}<a class="prev" href="{{ .RelPermalink }}"><small>이전 글</small>{{ .Title }}</a>{{ end }}

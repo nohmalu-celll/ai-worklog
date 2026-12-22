@@ -59,8 +59,8 @@ collections:
         required: false
       - { name: seriesOrder, label: "연재 편 번호", widget: number, value_type: int, min: 0, required: false }
       - { name: tags, label: "태그", widget: list, required: false, hint: "쉼표로 구분" }
-      - { name: investDisclaimer, label: "'투자 권유 아님' 문구 넣기 (투자 글은 반드시 켜기)", widget: boolean, default: true }
-      - { name: coupangDisclosure, label: "쿠팡 파트너스 문구 넣기 (제휴 링크가 있으면 반드시 켜기)", widget: boolean, default: false }
+      - { name: investDisclaimer, label: "'투자 권유 아님' 문구 넣기 (AI 퀀트 주제는 꺼도 자동으로 들어감)", widget: boolean, default: true }
+      - { name: coupangDisclosure, label: "쿠팡 파트너스 문구 넣기 (쿠팡 링크가 있으면 꺼도 자동으로 맨 위에 들어감)", widget: boolean, default: false }
       - { name: body, label: 본문, widget: markdown }
 
   - name: settings

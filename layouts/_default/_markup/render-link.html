@@ -1,0 +1,7 @@
+{{- /* 링크 표시: 쿠팡 등 제휴 링크는 광고 표시(rel=sponsored)를 자동으로 붙이고 새 창으로 연다. */ -}}
+{{- $u := urls.Parse .Destination -}}
+{{- $sponsored := false -}}
+{{- range site.Params.affiliateDomains }}{{ if and $u.Host (or (eq $u.Host .) (strings.HasSuffix $u.Host (printf ".%s" .))) }}{{ $sponsored = true }}{{ end }}{{ end -}}
+{{- $external := and $u.Host (ne $u.Host (urls.Parse site.BaseURL).Host) -}}
+<a href="{{ .Destination | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $sponsored }} rel="sponsored nofollow noopener" target="_blank" class="aff"{{ else if $external }} rel="noopener" target="_blank"{{ end }}>{{ .Text | safeHTML }}</a>
+{{- /* 끝 */ -}}

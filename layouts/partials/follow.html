@@ -1,0 +1,13 @@
+{{/* 글 끝 구독 안내: 사이트 설정의 소셜 링크(Threads 등) + RSS */}}
+{{ $social := hugo.Data.site.social }}
+{{ $threads := "" }}{{ range $social }}{{ if in (lower .name) "threads" }}{{ $threads = .url }}{{ end }}{{ end }}
+<aside class="follow">
+  <div>
+    <strong>다음 기록도 받아 보세요</strong>
+    <p>{{ if $threads }}새 글과 짧은 작업 소식은 Threads에 먼저 올립니다.{{ else }}새 글이 올라오면 RSS로 받아 볼 수 있습니다.{{ end }}</p>
+  </div>
+  <div class="follow-btns">
+    {{ with $threads }}<a class="btn" href="{{ . }}" target="_blank" rel="me noopener">Threads에서 보기</a>{{ end }}
+    <a class="btn ghost" href="{{ "index.xml" | relURL }}">RSS</a>
+  </div>
+</aside>

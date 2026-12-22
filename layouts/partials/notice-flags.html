@@ -1,0 +1,13 @@
+{{/* 문구 깜빡 방지: 머리말 스위치를 끄고 잊어도 조건이 맞으면 문구를 넣는다. 빌드 로그에도 경고를 남긴다. */}}
+{{ $coupang := .Params.coupangDisclosure | default false }}
+{{ $invest := .Params.investDisclaimer | default false }}
+{{ $raw := .RawContent }}
+{{ range site.Params.affiliateDomains }}{{ if in $raw . }}
+  {{ if not $coupang }}{{ warnf "%s: 제휴 링크(%s)가 있어 쿠팡 파트너스 문구를 자동으로 넣었습니다. 머리말 coupangDisclosure를 true로 바꿔 주세요." $.File.Path . }}{{ end }}
+  {{ $coupang = true }}
+{{ end }}{{ end }}
+{{ range .Params.categories }}{{ if in site.Params.investCategories . }}
+  {{ if not $invest }}{{ warnf "%s: '%s' 주제라 투자 권유 아님 문구를 자동으로 넣었습니다." $.File.Path . }}{{ end }}
+  {{ $invest = true }}
+{{ end }}{{ end }}
+{{ return dict "coupang" $coupang "invest" $invest }}
