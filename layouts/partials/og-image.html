@@ -1,0 +1,18 @@
+{{/* 공유 미리보기 그림 주소: 대표 이미지 > 글 제목으로 자동 생성 > 기본 그림 */}}
+{{ $url := absURL (strings.TrimPrefix "/" site.Params.ogImage) }}
+{{ with .Params.image }}
+  {{ $url = absURL (strings.TrimPrefix "/" .) }}
+{{ else }}{{ if .IsPage }}
+  {{ $base := resources.Get "images/og-base.png" }}
+  {{ $font := resources.Get "fonts/Pretendard-Bold.ttf" }}
+  {{ $label := "" }}{{ with .GetTerms "series" }}{{ $label = (index . 0).LinkTitle }}{{ end }}
+  {{ with $.Params.seriesOrder }}{{ $label = printf "%s · %d편" $label . }}{{ end }}
+  {{ $title := .Title }}
+  {{ $filters := slice }}
+  {{ with $label }}{{ $filters = $filters | append (images.Text . (dict "color" "#ffc56b" "size" 30 "x" 80 "y" 150 "font" $font)) }}{{ end }}
+  {{ $filters = $filters | append (images.Text $title (dict "color" "#f3f4ff" "size" 62 "linespacing" 14 "x" 80 "y" 200 "font" $font)) }}
+  {{ $img := $base | images.Filter $filters }}
+  {{ $img = $img.Process "jpg q85" }}
+  {{ $url = $img.Permalink }}
+{{ end }}{{ end }}
+{{ return $url }}
