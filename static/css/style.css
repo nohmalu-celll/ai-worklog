@@ -28,11 +28,11 @@ mark{background:linear-gradient(transparent 58%,var(--hi) 58%);color:inherit;pad
 .brand:hover{text-decoration:none}
 .mark{width:30px;height:30px}.mark-bg{fill:var(--ink)}.mark-ln{fill:var(--bg)}
 .home .brand{color:var(--band-ink)}
-nav{display:flex;gap:4px;flex-wrap:wrap}
-nav a{color:var(--sub);font-size:.95rem;font-weight:600;padding:8px 12px;border-radius:999px}
-nav a:hover{text-decoration:none;background:var(--soft);color:var(--ink)}
-nav a[aria-current]{color:var(--ink);background:var(--soft)}
-.home nav a{color:var(--band-sub)}.home nav a:hover{background:#ffffff14;color:#fff}
+.site-header nav{display:flex;gap:4px;flex-wrap:wrap}
+.site-header nav a{color:var(--sub);font-size:.95rem;font-weight:600;padding:8px 12px;border-radius:999px}
+.site-header nav a:hover{text-decoration:none;background:var(--soft);color:var(--ink)}
+.site-header nav a[aria-current]{color:var(--ink);background:var(--soft)}
+.home .site-header nav a{color:var(--band-sub)}.home .site-header nav a:hover{background:#ffffff14;color:#fff}
 
 /* 히어로 */
 .hero{background:var(--band);color:var(--band-ink);padding:56px 0 72px;position:relative;overflow:hidden}
@@ -178,8 +178,8 @@ a.series-card[href]:hover{text-decoration:none;transform:translateY(-2px);box-sh
   .hero{padding:36px 0 48px}
   .hero-in{grid-template-columns:minmax(0,1fr);gap:32px}
   .site-header .bar{min-height:56px;padding-top:8px}
-  nav{width:100%;margin:0 -12px 6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
-  nav a{flex:none}
+  .site-header nav{width:100%;margin:0 -12px 6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .site-header nav a{flex:none}
 }
 @media (max-width:560px){
   body{font-size:16px}
@@ -224,3 +224,17 @@ a.series-card[href]:hover{text-decoration:none;transform:translateY(-2px);box-sh
 a.banner:hover{text-decoration:none;color:#fff}
 .banner b{color:var(--hi);margin-left:6px}
 .pinned .entry{border-color:#3a3780}
+.recent ol{padding:4px 0}
+.recent li{display:block;padding:0}
+.recent li a{display:block;padding:14px 20px;color:#e6e8ff}
+.recent li a:hover{text-decoration:none;background:#ffffff08}
+.recent li small{display:block;color:var(--hi);font-size:.8rem;font-weight:700;margin-bottom:2px}
+.recent li strong{font-size:1.02rem;line-height:1.45;font-weight:700}
+.recent-all{display:block;padding:12px 20px 16px;border-top:1px solid #2c2f6a;font-weight:700;font-size:.9rem;color:var(--hi)}
+.method-title{margin:0 0 10px;font-weight:800;color:#d6d2ff;font-size:.95rem}
+.method-inline{margin:1.4em 0 2em}
+.method-inline .log li{font-size:.95rem;line-height:1.6}
+/* 좋아요·댓글 (Waline) */
+.feedback{margin-top:56px;padding-top:28px;border-top:2px solid var(--ink)}
+.feedback h2{font-size:1.3rem;margin:0 0 8px}
+#waline{--waline-theme-color:var(--neon);--waline-active-color:var(--hi);--waline-bg-color:var(--bg);--waline-bg-color-light:var(--soft);--waline-bg-color-hover:#1b2050;--waline-border-color:var(--line);--waline-color:var(--ink);--waline-light-grey:var(--sub);--waline-dark-grey:var(--sub);--waline-info-bg-color:var(--soft);--waline-info-color:var(--sub);--waline-border-radius:12px;--waline-font-size:16px}

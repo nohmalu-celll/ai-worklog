@@ -32,10 +32,12 @@
 </section>
 
 <section class="bar block">
-  <div class="block-head"><h2>최근 기록</h2><a href="{{ (site.GetPage "/posts").RelPermalink }}">전체 →</a></div>
   {{ $posts := where site.RegularPages "Section" "posts" }}
+  {{ $recent := gt (len $posts) 0 }}
+  <div class="block-head"><h2>{{ if $recent }}지난 기록{{ else }}최근 기록{{ end }}</h2><a href="{{ (site.GetPage "/posts").RelPermalink }}">전체 →</a></div>
+  {{ $posts = after 3 $posts }}
   <div class="entries">
-  {{ range first 8 $posts }}{{ partial "post-card.html" . }}{{ else }}<p class="empty">첫 기록을 준비하고 있습니다.</p>{{ end }}
+  {{ range first 8 $posts }}{{ partial "post-card.html" . }}{{ else }}<p class="empty">{{ if $recent }}위의 최근 기록부터 읽어 보세요.{{ else }}첫 기록을 준비하고 있습니다.{{ end }}</p>{{ end }}
   </div>
 </section>
 {{ end }}

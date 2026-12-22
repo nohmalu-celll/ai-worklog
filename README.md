@@ -87,10 +87,27 @@ coupangDisclosure: false    # 쿠팡 파트너스 링크가 있으면 true
 | `naverSiteVerification` | HTML 태그의 content 값 | 네이버 서치어드바이저 → 사이트 등록 → HTML 태그 |
 | `cloudflareAnalyticsToken` | 토큰 | Cloudflare → Web Analytics → 사이트 추가 (무료, 쿠키 없음, 추천) |
 | `ga4Id` | `G-XXXXXXX` | Google Analytics 4 |
-| `[params.giscus]` | repo, repoId, category, categoryId | 저장소 공개 + Discussions 켜기 → <https://giscus.app> |
+| `[params.waline] serverURL` | 댓글 서버 주소 | 아래 '좋아요·댓글' 참고 |
 
 이미 들어 있는 것: 사이트맵(`/sitemap.xml`), RSS(`/index.xml`), robots.txt, 글별 설명·공유 미리보기(OG) 이미지, 구조화 데이터(BlogPosting), 초안 noindex.
 검색 등록 후 두 콘솔에 사이트맵 주소를 제출한다.
+
+## 좋아요·댓글 (Waline)
+
+Threads에서 들어오는 독자는 GitHub 계정이 없는 경우가 많아서, **로그인 없이 닉네임만으로** 쓰는 [Waline](https://waline.js.org/)을 쓴다.
+글 끝에 공감 버튼 3개(좋아요 · 배웠어요 · 응원해요)와 댓글 칸이 붙는다. 댓글마다 좋아요도 누를 수 있다.
+
+**켜는 방법 (공개할 때, 한 번만, 0원)**
+1. <https://waline.js.org/en/guide/get-started/> 의 Vercel 배포 버튼 → GitHub로 로그인 → 프로젝트 이름(예: `ai-worklog-comments`) → Create
+2. Vercel 프로젝트 → Storage → **Neon**(Postgres) 무료 DB 만들기 → Neon SQL Editor에서 `waline.pgsql` 실행
+3. Settings → Environment Variables에 추가 후 Redeploy
+   - `COMMENT_AUDIT=true` : **승인한 댓글만 공개** (투자 블로그는 종목 홍보 스팸이 많아 처음엔 켜 두기)
+   - `SITE_NAME=AI 작업일지`, `SITE_URL=블로그 주소`
+4. `서버주소/ui/register` 에서 가입 → 첫 가입자가 관리자. 댓글 승인·삭제는 `서버주소/ui`
+5. `hugo.toml`의 `[params.waline] serverURL`에 서버 주소를 넣으면 켜진다.
+
+참고: 댓글 데이터는 내 Neon DB에만 저장된다. 이메일은 선택 입력이고 공개되지 않는다.
+Vercel 무료(Hobby) 플랜은 개인용 기준이라, 나중에 수익이 커지면 약관을 다시 확인한다.
 
 ## 내 컴퓨터에서 미리보기
 

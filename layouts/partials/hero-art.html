@@ -1,10 +1,21 @@
-<div class="log" aria-hidden="true">
-  <div class="log-head"><i></i><i></i><i></i><span>worklog.md · 새벽 2:14</span></div>
+{{/* 홈 첫 화면 오른쪽: 글이 있으면 최근 글 3개, 아직 없으면 '기록하는 방식' 카드 */}}
+{{ $posts := first 3 (where site.RegularPages "Section" "posts") }}
+{{ if $posts }}
+<div class="log recent">
+  <div class="log-head"><i></i><i></i><i></i><span>최근 기록</span></div>
   <ol>
-    <li><span class="st try">시도</span><span>아이디어를 세우고 AI와 함께 만든다</span></li>
-    <li><span class="st check">검증</span><span>다른 AI가 결과를 다시 따져 본다</span></li>
-    <li><span class="st fail">실패</span><span>틀린 곳을 찾으면 숨기지 않는다</span></li>
-    <li><span class="st learn">배움</span><span>이유를 적고 다음 시도에 반영한다</span></li>
-    <li class="cursor"><span class="st next">다음</span><span>기록은 계속된다<b>▍</b></span></li>
+  {{ range $posts }}
+    <li><a href="{{ .RelPermalink }}">
+      <small>{{ with .GetTerms "series" }}{{ (index . 0).LinkTitle }}{{ end }}{{ with .Params.seriesOrder }} · {{ . }}편{{ end }} · {{ .Date.Format "1월 2일" }}</small>
+      <strong>{{ .Title }}</strong>
+    </a></li>
+  {{ end }}
   </ol>
+  <a class="recent-all" href="{{ (site.GetPage "/posts").RelPermalink }}">전체 기록 보기 →</a>
 </div>
+{{ else }}
+<div class="method">
+  <p class="method-title">이 블로그가 기록하는 방식</p>
+  {{ partial "method-log.html" . }}
+</div>
+{{ end }}

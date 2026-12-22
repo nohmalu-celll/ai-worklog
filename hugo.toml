@@ -21,12 +21,9 @@ hasCJKLanguage = true
   cloudflareAnalyticsToken = "" # Cloudflare Web Analytics 토큰 (무료, 쿠키 없음)
   ga4Id = ""                    # Google Analytics 4 측정 ID (G-XXXXXXX)
 
-  # ── 댓글 giscus (저장소 공개 후, https://giscus.app 에서 값 받기) ──
-  [params.giscus]
-    repo = ""          # nohmalu-celll/ai-worklog
-    repoId = ""
-    category = ""      # 예: Comments
-    categoryId = ""   # 닉네임을 정하면 적는다. 실명·명의는 쓰지 않는다.
+  # ── 좋아요·댓글 Waline (로그인 없이 쓰는 댓글 + 공감 버튼). README '좋아요·댓글' 참고 ──
+  [params.waline]
+    serverURL = ""     # 예: https://ai-worklog-comments.vercel.app   # 닉네임을 정하면 적는다. 실명·명의는 쓰지 않는다.
 
 # 분류 구조
 #  - categories: 큰 주제 (예: AI 퀀트, AI 도구, 일상 실험 …) — 블로그가 커져도 주제만 추가하면 된다.
