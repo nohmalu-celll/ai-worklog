@@ -1,0 +1,34 @@
+{{/* 제목을 줄로 나눔. 한글은 글자 크기의 약 0.95배, 그 밖의 글자는 약 0.58배 폭으로 어림함.
+   줄 길이가 고르게 되도록 한 번 나눈 뒤 줄 수에 맞춰 폭을 줄여 다시 나눔. */}}
+{{ $size := .size }}
+{{ $max := .max }}
+{{ if not .balanced }}
+  {{ $first := partial "og-wrap.html" (dict "text" .text "size" $size "max" $max "balanced" true) }}
+  {{ $n := len $first }}
+  {{ if gt $n 1 }}
+    {{ $total := 0.0 }}
+    {{ range split .text " " }}{{ $ko := len (findRE `[가-힣]` .) }}{{ $total = add $total (mul $ko $size 0.95) (mul (sub (strings.RuneCount .) $ko) $size 0.58) (mul $size 0.26) }}{{ end }}
+    {{ $try := mul (div $total $n) 1.12 }}
+    {{ if lt $try $max }}
+      {{ $second := partial "og-wrap.html" (dict "text" .text "size" $size "max" $try "balanced" true) }}
+      {{ if eq (len $second) $n }}{{ $max = $try }}{{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ $space := mul $size 0.26 }}
+{{ $lines := slice }}
+{{ $cur := "" }}
+{{ $w := 0.0 }}
+{{ range split .text " " }}
+  {{ $n := strings.RuneCount . }}
+  {{ $ko := len (findRE `[가-힣]` .) }}
+  {{ $ww := add (mul $ko $size 0.95) (mul (sub $n $ko) $size 0.58) }}
+  {{ if and $cur (gt (add $w $space $ww) $max) }}
+    {{ $lines = $lines | append $cur }}
+    {{ $cur = . }}{{ $w = $ww }}
+  {{ else }}
+    {{ if $cur }}{{ $cur = printf "%s %s" $cur . }}{{ $w = add $w $space $ww }}{{ else }}{{ $cur = . }}{{ $w = $ww }}{{ end }}
+  {{ end }}
+{{ end }}
+{{ with $cur }}{{ $lines = $lines | append . }}{{ end }}
+{{ return $lines }}

@@ -16,7 +16,7 @@ AI와 함께 무언가를 만들고, 실패까지 기록하는 작업 일지.
 | `hugo.toml` | 사이트 설정 (제목, 닉네임, 분류, 검색·분석 ID) |
 | `static/admin/` | 관리자 페이지 (Sveltia CMS) |
 | `static/images/og-default.png` | 공유 미리보기 기본 그림 (홈·목록) |
-| `assets/images/og-base.png` + `assets/fonts/` | 글마다 제목을 얹어 공유 미리보기 그림을 자동으로 만든다. 대표 이미지를 넣으면 그 그림을 쓴다. 글꼴: Pretendard(OFL) |
+| `assets/images/og-base.png`, `og-dot-*.png` + `assets/fonts/` | 글마다 글자형 공유 카드(연재·제목·작은 글·불 표시)를 자동으로 만든다(`layouts/partials/og-image.html`). 머리말 `cardLines`·`cardNote`·`cardIcons`로 조절. 대표 이미지(`image`)를 넣으면 그 그림을 쓴다. 글꼴: Pretendard(OFL) |
 | `.github/workflows/pages.yml` | main에 올리면 자동 빌드·배포 |
 
 분류는 세 가지다.

@@ -38,7 +38,10 @@ collections:
       - { name: draft, label: "초안 (켜 두면 공개 사이트에 안 나옴)", widget: boolean, default: true }
       - { name: date, label: 작성일, widget: datetime, format: "YYYY-MM-DDTHH:mm:ssZ" }
       - { name: publishDate, label: "예약 발행일 (비우면 바로)", widget: datetime, format: "YYYY-MM-DDTHH:mm:ssZ", required: false }
-      - { name: image, label: "대표 이미지 (목록·공유 미리보기)", widget: image, required: false }
+      - { name: image, label: "대표 이미지 (보통 비워 둠)", widget: image, required: false, hint: "비워 두면 제목으로 공유용 카드를 자동으로 만든다. 넣으면 글 맨 위·목록·공유에 그 그림이 쓰인다." }
+      - { name: cardLines, label: "공유 카드 제목 줄바꿈 (선택)", widget: list, required: false, hint: "줄마다 한 칸. 마지막 줄이 노란색. 비우면 자동" }
+      - { name: cardNote, label: "공유 카드 작은 글 (선택)", widget: string, required: false, hint: "예: 탐색 단계 기록 · 검증 전. 비우면 투자 글은 '개인 연구 기록 · 투자 권유 아님'" }
+      - { name: cardIcons, label: "공유 카드 불 표시 (선택)", widget: string, required: false, hint: "o=켜진 불, x=꺼진 불. 예: xxxoxx. 숫자가 제목의 핵심일 때만" }
       - name: categories
         label: 주제
         widget: select
