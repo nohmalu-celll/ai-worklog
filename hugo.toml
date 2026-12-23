@@ -10,7 +10,7 @@ hasCJKLanguage = true
 
 [params]
   description = "AI와 함께 무언가를 만들고, 실패까지 기록하는 작업 일지"
-  author = ""
+  author = "퇴근한 대표"
   ogImage = "images/og-default.png"
   # 제휴(광고) 링크로 볼 주소. 이 주소로 가는 링크에는 광고 표시가 자동으로 붙고,
   # 글에 하나라도 있으면 쿠팡 파트너스 문구가 머리말 설정과 상관없이 맨 위에 들어간다.

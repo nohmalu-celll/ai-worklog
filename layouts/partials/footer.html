@@ -1,7 +1,7 @@
 <footer class="site-footer">
   <div class="bar">
     <div>
-      <strong>{{ site.Title }}</strong>
+      <strong>{{ site.Title }}</strong>{{ with site.Params.author }} <span class="by">· {{ . }}</span>{{ end }}
       <p>{{ site.Params.description }}</p>
     </div>
     <div class="foot-links">
@@ -10,5 +10,5 @@
       <a href="{{ "index.xml" | relURL }}">RSS</a>
     </div>
   </div>
-  <p class="bar fine">© {{ now.Year }} {{ site.Title }}. 투자 관련 글은 개인 연구 기록이며 투자 권유가 아닙니다.</p>
+  <p class="bar fine">© {{ now.Year }} {{ site.Params.author | default site.Title }}. 투자 관련 글은 개인 연구 기록이며 투자 권유가 아닙니다.</p>
 </footer>

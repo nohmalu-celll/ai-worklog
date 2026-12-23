@@ -4,6 +4,7 @@
 <title>{{ $title }}</title>
 {{ $desc := .Description | default (cond .IsPage (.Summary | plainify | truncate 150) site.Params.description) }}
 <meta name="description" content="{{ $desc }}">
+{{ with site.Params.author }}<meta name="author" content="{{ . }}">{{ end }}
 <meta name="theme-color" content="#070920">
 <link rel="canonical" href="{{ .Permalink }}">
 {{ if .Draft }}<meta name="robots" content="noindex">{{ end }}
