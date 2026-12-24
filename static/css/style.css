@@ -87,7 +87,7 @@ a.series-card[href]:hover{text-decoration:none;transform:translateY(-2px);box-sh
 
 /* 글 목록 */
 .entries{display:flex;flex-direction:column}
-.entry{display:grid;grid-template-columns:72px 1fr;gap:20px;padding:22px 0;border-top:1px solid var(--line)}
+.entry{position:relative;display:grid;grid-template-columns:72px 1fr;gap:20px;padding:22px 0;border-top:1px solid var(--line)}
 .entry:last-child{border-bottom:1px solid var(--line)}
 .entry-date{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:2px;line-height:1.1;color:var(--sub)}
 .entry-date b{font-size:1.9rem;font-weight:800;color:var(--ink);letter-spacing:-.03em}
@@ -286,3 +286,20 @@ a.aff::after{content:"광고";display:inline-block;margin-left:4px;padding:0 5px
 @media (max-width:760px){.wt-card{grid-template-columns:1fr}.wt-body{padding:16px 16px 10px}}
 .hero-wt .wt-card{grid-template-columns:1fr;box-shadow:0 20px 60px #0008}
 .hero-wt .wt-eps a{padding:7px 2px;font-size:.9rem}
+
+/* 목록 카드: 제목·소개·그림 어디를 눌러도 글로 이동 */
+.entry h3 a::after{content:"";position:absolute;inset:0;z-index:1}
+.entry{cursor:pointer}
+.entry a:not(h3 a){position:relative;z-index:2}
+.entry:hover{background:#ffffff06}
+
+/* 웹툰 화 끝: 다음 화 버튼 */
+.webtoon .content > p:last-child:has(> strong:only-child){display:none}
+.wt-next{display:block;margin:28px 0 12px;padding:18px 20px;border-radius:16px;background:var(--hi);color:var(--hi-ink);font-weight:800;box-shadow:0 10px 30px #ffc56b33}
+.wt-next:hover{text-decoration:none;filter:brightness(1.05)}
+.wt-next small{display:block;font-size:.82rem;font-weight:700;opacity:.75;margin-bottom:2px}
+.wt-next .t{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:1.12rem}
+.wt-next .t::after{content:"→";font-size:1.4rem}
+.wt-next.soon{background:var(--soft);color:var(--ink);box-shadow:none;border:1px dashed var(--line)}
+.wt-next.soon .t::after{content:"준비 중";font-size:.85rem;font-weight:700;color:var(--sub)}
+.wt-prev{display:inline-block;margin:4px 0 8px;color:var(--sub);font-size:.95rem}

@@ -16,7 +16,7 @@
     {{ if $n.coupang }}{{ partial "coupang-disclosure.html" . }}{{ end }}
     {{ if $n.invest }}{{ partial "invest-disclaimer.html" . }}{{ end }}
     <div class="content">{{ .Content }}</div>
-    {{ if $wt }}{{ partial "ai-art-notice.html" . }}{{ partial "series-pager.html" . }}{{ end }}
+    {{ if $wt }}{{ partial "webtoon-pager.html" . }}{{ partial "ai-art-notice.html" . }}{{ end }}
     {{ with .GetTerms "tags" }}<p class="tags">{{ range . }}<a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>{{ end }}</p>{{ end }}
     {{ partial "series-nav.html" . }}
     {{ partial "follow.html" . }}
