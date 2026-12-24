@@ -6,6 +6,9 @@
 <meta name="description" content="{{ $desc }}">
 {{ with site.Params.author }}<meta name="author" content="{{ . }}">{{ end }}
 <meta name="theme-color" content="#070920">
+{{/* 원래 어두운 사이트라고 브라우저에 알림: 삼성 인터넷 등의 강제 다크 모드가 색을 다시 바꾸지 않게 */}}
+<meta name="color-scheme" content="dark">
+<meta name="supported-color-schemes" content="dark">
 <link rel="canonical" href="{{ .Permalink }}">
 {{ if .Draft }}<meta name="robots" content="noindex">{{ end }}
 {{/* 공유 미리보기 (카카오톡·페이스북·X·스레드 등) */}}

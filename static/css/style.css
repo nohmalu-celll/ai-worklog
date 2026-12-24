@@ -10,6 +10,9 @@
   --ad:#141d3d; --ad-line:#3a4f8f;
   --r:14px; --w:1120px; --read:700px;
 }
+/* 브라우저 강제 다크 모드(삼성 인터넷 'Prefer media query' 설정 등)에 이 사이트가 이미 어두운 화면임을 알리는 규칙.
+   다크 모드일 때도 같은 색을 쓴다. 지우지 말 것. */
+@media (prefers-color-scheme: dark){:root{color-scheme:dark;--bg:#0b0e24;--ink:#eef0ff}html,body{background:#0b0e24}}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip;-webkit-font-smoothing:antialiased}
