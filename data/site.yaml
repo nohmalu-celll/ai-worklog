@@ -20,4 +20,6 @@ menu:
   - { name: "연재", page: "series" }
   - { name: "주제", page: "categories" }
   - { name: "소개", page: "about" }
-social: []
+social:
+  - { name: "Threads", url: "https://www.threads.com/@offwork.ceo" }
+  - { name: "Instagram", url: "https://www.instagram.com/offwork.ceo/" }

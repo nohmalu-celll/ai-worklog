@@ -1,13 +1,17 @@
-{{/* 글 끝 구독 안내: 사이트 설정의 소셜 링크(Threads 등) + RSS */}}
+{{/* 글 끝 구독 안내: 사이트 설정의 소셜 링크(Threads·Instagram) + RSS */}}
 {{ $social := hugo.Data.site.social }}
-{{ $threads := "" }}{{ range $social }}{{ if in (lower .name) "threads" }}{{ $threads = .url }}{{ end }}{{ end }}
+{{ $threads := "" }}{{ $insta := "" }}
+{{ range $social }}{{ if in (lower .name) "threads" }}{{ $threads = .url }}{{ end }}{{ if in (lower .name) "insta" }}{{ $insta = .url }}{{ end }}{{ end }}
+{{ $wt := and .IsPage (partial "is-webtoon.html" .) }}
+{{ $where := slice }}{{ if $threads }}{{ $where = $where | append "Threads" }}{{ end }}{{ if $insta }}{{ $where = $where | append "인스타그램" }}{{ end }}
 <aside class="follow">
   <div>
-    <strong>다음 기록도 받아 보세요</strong>
-    <p>{{ if $threads }}새 글과 짧은 작업 소식은 Threads에 먼저 올립니다.{{ else }}새 글이 올라오면 RSS로 받아 볼 수 있습니다.{{ end }}</p>
+    <strong>{{ if $wt }}다음 화도 받아 보세요{{ else }}다음 기록도 받아 보세요{{ end }}</strong>
+    <p>{{ if $where }}{{ cond $wt "새 화 소식은" "새 글과 짧은 작업 소식은" }} {{ delimit $where "와 " }}에 먼저 올립니다.{{ else }}새 글이 올라오면 RSS로 받아 볼 수 있습니다.{{ end }}</p>
   </div>
   <div class="follow-btns">
-    {{ with $threads }}<a class="btn" href="{{ . }}" target="_blank" rel="me noopener">Threads에서 보기</a>{{ end }}
+    {{ with $threads }}<a class="btn" href="{{ . }}" target="_blank" rel="me noopener">Threads</a>{{ end }}
+    {{ with $insta }}<a class="btn ghost" href="{{ . }}" target="_blank" rel="me noopener">Instagram</a>{{ end }}
     <a class="btn ghost" href="{{ "index.xml" | relURL }}">RSS</a>
   </div>
 </aside>
