@@ -14,6 +14,8 @@
 {{ else }}
   {{ $m := findRESubmatch `\*\*(\d+)\s*화 예고\.\s*([^*]+)\*\*` $.RawContent 1 }}
   {{ with $m }}{{ with index . 0 }}<div class="wt-next soon"><small>다음 {{ $unit }} 예고</small><span class="t">{{ index . 1 }}{{ $unit }}. {{ index . 2 }}</span></div>{{ end }}{{ end }}
+  {{ $th := "" }}{{ $ig := "" }}{{ range hugo.Data.site.social }}{{ if in (lower .name) "threads" }}{{ $th = .url }}{{ end }}{{ if in (lower .name) "insta" }}{{ $ig = .url }}{{ end }}{{ end }}
+  {{ if or $th $ig }}<p class="wt-soon-note">다음 화가 올라오면 {{ with $th }}<a href="{{ . }}" target="_blank" rel="me noopener">Threads</a>{{ end }}{{ if and $th $ig }}와 {{ end }}{{ with $ig }}<a href="{{ . }}" target="_blank" rel="me noopener">인스타그램</a>{{ end }}에 먼저 알려 드려요.</p>{{ end }}
 {{ end }}
 {{ with $prev }}<a class="wt-prev" href="{{ .RelPermalink }}">← 이전 {{ $unit }}: {{ .Params.seriesOrder }}{{ $unit }}. {{ .Title }}</a>{{ end }}
 </nav>
