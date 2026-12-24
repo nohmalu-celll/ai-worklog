@@ -11,8 +11,8 @@ backend:
     uploadMedia: "이미지 추가: {{path}}"
     deleteMedia: "이미지 삭제: {{path}}"
 
-site_url: https://nohmalu-celll.github.io/ai-worklog/
-display_url: https://nohmalu-celll.github.io/ai-worklog/
+site_url: https://offworkceo.com/
+display_url: https://offworkceo.com/
 
 media_folder: static/images/uploads
 public_folder: /images/uploads

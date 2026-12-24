@@ -68,7 +68,7 @@ coupangDisclosure: false    # 쿠팡 파트너스 링크가 있으면 true
 [Sveltia CMS](https://github.com/sveltia/sveltia-cms)로 만든 관리자 화면. 서버도 비용도 없다. 휴대폰 브라우저에서도 된다.
 글을 저장하면 저장소에 커밋되고, 자동으로 사이트가 다시 만들어진다.
 
-주소: `https://nohmalu-celll.github.io/ai-worklog/admin/` (도메인 연결 후에는 `https://내도메인/admin/`)
+주소: `https://offworkceo.com/admin/`
 
 **로그인 준비 (한 번만)**
 1. GitHub → Settings → Developer settings → Personal access tokens → **Fine-grained tokens** → Generate new token
@@ -136,29 +136,29 @@ Vercel 무료(Hobby) 플랜은 개인용 기준이라, 나중에 수익이 커�
    Settings → General → Danger Zone → Change visibility
 2. Settings → Pages → Build and deployment → Source를 **GitHub Actions**로 선택.
 3. Actions 탭에서 `Deploy to GitHub Pages`를 실행(또는 main에 push).
-4. 주소: `https://nohmalu-celll.github.io/ai-worklog/`
+4. 주소: 도메인을 연결하기 전에는 `https://nohmalu-celll.github.io/ai-worklog/`, 연결 뒤에는 `https://offworkceo.com/` (아래 도메인 연결 참고)
 
 그다음부터는 main에 올릴 때마다 자동 배포된다. 공개 빌드는 `draft: true` 글을 빼고 만든다.
 
-## 개인 도메인 연결 (나중에)
+## 개인 도메인 연결 (offworkceo.com, 가비아)
 
-예: `example.com`을 샀다고 할 때.
+기본 주소는 `https://offworkceo.com` (www 없이). `www.offworkceo.com`은 GitHub가 자동으로 기본 주소로 넘겨 준다.
 
-1. **GitHub**: Settings → Pages → Custom domain에 `example.com` 입력 → Save.
-   (Actions 배포 방식에서는 `CNAME` 파일이 필요 없다. 이 설정이 대신한다.)
-2. **도메인 업체 DNS 설정**
-   - 루트 도메인(`example.com`): A 레코드 4개
-     ```
-     185.199.108.153
-     185.199.109.153
-     185.199.110.153
-     185.199.111.153
-     ```
-     (IPv6도 쓰려면 AAAA: `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`)
-   - `www.example.com`: CNAME 레코드 → `nohmalu-celll.github.io`
-3. DNS가 퍼질 때까지 기다린다(몇 분~48시간). 확인 후 Pages 화면에서 **Enforce HTTPS** 체크.
-4. 보안 권장: GitHub 계정 Settings → Pages → **Verified domains**에 도메인을 등록해 두면 남이 도메인을 가로채지 못한다.
-5. 다시 Actions를 한 번 실행하면 사이트 주소(baseURL)가 새 도메인으로 바뀐다.
+**지금 해도 되는 것 (저장소가 비공개여도 됨)**
+1. GitHub 프로필 사진 → Settings → (왼쪽) Pages → **Add a domain** → `offworkceo.com` → Add domain.
+2. 화면에 나온 TXT 레코드를 가비아 DNS에 추가: 호스트 `_github-pages-challenge-nohmalu-celll`, 값은 GitHub 화면의 값 그대로.
+3. 몇 분~24시간 뒤 GitHub 화면에서 **Verify**. TXT 레코드는 지우지 않는다(지우면 확인이 풀린다).
+
+**공개하는 날 (저장소 공개 뒤)**
+1. 저장소 Settings → Pages → Source: **GitHub Actions**.
+2. 같은 화면 Custom domain에 `offworkceo.com` 입력 → Save. (Actions 배포 방식은 `CNAME` 파일이 필요 없다.)
+3. 그다음에 가비아 DNS 추가 (GitHub 문서: 도메인을 저장소에 먼저 넣고 DNS를 나중에)
+   - A 레코드 4개, 호스트 `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+   - (선택) AAAA 4개, 호스트 `@`: `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`
+   - CNAME 1개, 호스트 `www`: `nohmalu-celll.github.io` (저장소 이름은 붙이지 않는다)
+   - `*` (와일드카드) 레코드는 만들지 않는다. 가로채기 위험.
+4. DNS 확인이 끝나면(최대 24시간) Pages 화면에서 **Enforce HTTPS** 체크.
+5. Actions에서 배포를 한 번 다시 실행 → 공유 미리보기·사이트맵 주소가 `https://offworkceo.com/`으로 바뀐다.
 
 참고: <https://docs.github.com/pages/configuring-a-custom-domain-for-your-github-pages-site>
 

@@ -1,6 +1,6 @@
 # AI 작업일지 — Hugo 설정
-# baseURL은 GitHub Actions가 배포할 때 자동으로 채운다(github.io 주소 또는 개인 도메인).
-baseURL = "https://example.org/"
+# 블로그 주소. 배포할 때는 GitHub Actions가 Pages 설정의 주소로 다시 채운다.
+baseURL = "https://offworkceo.com/"
 locale = "ko-KR"
 defaultContentLanguage = "ko"
 title = "AI 작업일지"
