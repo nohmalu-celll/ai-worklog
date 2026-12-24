@@ -11,9 +11,9 @@ hero:
 featuredSeries: "김대표, AI 직원을 뽑다"
 pinned: []
 banner:
-  enabled: false
-  text: ""
-  link: ""
+  enabled: true
+  text: "블로그를 여는 중이에요. 첫 웹툰 소식은 Threads에서 먼저 알려 드려요"
+  link: "https://www.threads.com/@offwork.ceo"
 menu:
   - { name: "웹툰", page: "webtoon" }
   - { name: "글 목록", page: "posts" }
