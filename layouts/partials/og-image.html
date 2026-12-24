@@ -6,8 +6,11 @@
     cardIcons: "xxxoxx"   오른쪽 아래 표시. o = 켜진 불, x = 꺼진 불. 숫자가 제목의 핵심일 때만 씀.
 */}}
 {{ $url := absURL (strings.TrimPrefix "/" site.Params.ogImage) }}
+{{ $shareCut := "" }}{{ with .Params.cutDir }}{{ with $.Params.shareCut }}{{ $shareCut = printf "%s/cut%02d.jpg" (strings.TrimSuffix "/" (strings.TrimPrefix "/" $.Params.cutDir)) (int .) }}{{ end }}{{ end }}
 {{ with .Params.image }}
   {{ $url = absURL (strings.TrimPrefix "/" .) }}
+{{ else }}{{ if $shareCut }}
+  {{ $url = absURL $shareCut }}
 {{ else }}{{ if .IsPage }}
   {{ $base := resources.Get "images/og-base.png" }}
   {{ $font := resources.Get "fonts/Pretendard-Bold.ttf" }}
@@ -15,7 +18,7 @@
 
   {{/* 연재 이름 · N편 */}}
   {{ $label := "" }}{{ with .GetTerms "series" }}{{ $label = (index . 0).LinkTitle }}{{ end }}
-  {{ with $.Params.seriesOrder }}{{ $label = printf "%s · %d편" $label . }}{{ end }}
+  {{ with $.Params.seriesOrder }}{{ $label = printf "%s · %d%s" $label . (partial "series-unit.html" $) }}{{ end }}
 
   {{/* 제목 줄 나누기: 직접 정한 줄이 없으면 글자 폭을 어림해서 나눔 */}}
   {{ $size := 70 }}
@@ -73,5 +76,5 @@
   {{ $img := $base | images.Filter $filters }}
   {{ $img = $img.Process "jpg q88" }}
   {{ $url = $img.Permalink }}
-{{ end }}{{ end }}
+{{ end }}{{ end }}{{ end }}
 {{ return $url }}

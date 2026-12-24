@@ -250,3 +250,39 @@ a.aff::after{content:"광고";display:inline-block;margin-left:4px;padding:0 5px
 .meta .author{color:var(--ink);font-weight:600;text-decoration:none}
 .meta .author:hover{color:var(--hi)}
 .site-footer .by{color:var(--band-sub);font-weight:500}
+
+/* ── 웹툰 ───────────────────────────── */
+/* 읽기 화면: 컷은 휴대폰 화면 끝까지 꽉 차게, 컷이 이어지면 틈 없이 붙인다 */
+.cut{margin:1.8em calc(50% - 50vw);width:100vw;max-width:none;background:#05060f;overflow:hidden}
+.cut img{display:block;width:100%;height:100%;object-fit:cover;margin:0;border-radius:0}
+.cut + .cut{margin-top:-1.8em}
+@media (min-width:760px){
+  .cut{margin:2em -40px;width:auto;border-radius:12px}
+  .cut + .cut{margin-top:-2em;border-top-left-radius:0;border-top-right-radius:0}
+}
+.webtoon .content{font-size:1.06rem;line-height:1.85}
+.webtoon .content > p{margin:.9em 0}
+.webtoon .content h3{font-size:.85rem;letter-spacing:.06em;color:var(--hi);font-weight:700;margin:2.6em 0 .4em;text-transform:none}
+.webtoon .content strong:only-child{background:none;display:block;margin-top:2.4em;padding:16px 18px;border:1px dashed var(--line);border-radius:12px;color:var(--ink);text-align:center}
+.ai-art{margin:28px 0 8px;padding:12px 14px;border-left:3px solid var(--neon);background:var(--soft);color:var(--sub);font-size:.88rem;border-radius:0 10px 10px 0}
+.pager .soon{display:block;padding:16px 18px;border:1px dashed var(--line);border-radius:12px;color:var(--sub);text-align:right}
+
+/* 웹툰 카드 (홈·웹툰 목록) */
+.wt-shelf{display:grid;gap:18px}
+.wt-card{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);border:1px solid #3a3780;border-radius:var(--r);overflow:hidden;background:linear-gradient(160deg,#141a44,#0d1030)}
+.wt-art{display:block;aspect-ratio:16/9;background:#05060f}
+.wt-art img{width:100%;height:100%;object-fit:cover;display:block}
+.wt-body{padding:20px 22px}
+.wt-body .cat{margin:0;color:var(--hi);font-weight:700;font-size:.82rem}
+.wt-body h3{margin:6px 0 6px;font-size:1.35rem;letter-spacing:-.02em}
+.wt-body h3 a{color:var(--ink)}
+.wt-body > p{margin:0;color:var(--sub);font-size:.95rem}
+.wt-cta{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 6px}
+.wt-cta .btn{padding:9px 16px;font-size:.92rem}
+.wt-eps{list-style:none;margin:12px 0 0;padding:0;border-top:1px solid var(--line)}
+.wt-eps li{border-bottom:1px solid var(--line)}
+.wt-eps a{display:block;padding:9px 2px;color:var(--ink);font-size:.95rem}
+.wt-eps b{color:var(--sub);font-weight:700;margin-right:6px}
+@media (max-width:760px){.wt-card{grid-template-columns:1fr}.wt-body{padding:16px 16px 10px}}
+.hero-wt .wt-card{grid-template-columns:1fr;box-shadow:0 20px 60px #0008}
+.hero-wt .wt-eps a{padding:7px 2px;font-size:.9rem}

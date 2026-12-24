@@ -1,6 +1,8 @@
 {{/* 문구 깜빡 방지: 머리말 스위치를 끄고 잊어도 조건이 맞으면 문구를 넣는다. 빌드 로그에도 경고를 남긴다. */}}
 {{ $coupang := .Params.coupangDisclosure | default false }}
 {{ $invest := .Params.investDisclaimer | default false }}
+{{/* 웹툰은 투자 글이 아니므로 머리말 기본값(켜짐)을 무시한다. 투자 주제가 붙으면 아래에서 다시 켜진다. */}}
+{{ if partial "is-webtoon.html" . }}{{ $invest = false }}{{ end }}
 {{ $raw := .RawContent }}
 {{ range site.Params.affiliateDomains }}{{ if in $raw . }}
   {{ if not $coupang }}{{ warnf "%s: 제휴 링크(%s)가 있어 쿠팡 파트너스 문구를 자동으로 넣었습니다. 머리말 coupangDisclosure를 true로 바꿔 주세요." $.File.Path . }}{{ end }}

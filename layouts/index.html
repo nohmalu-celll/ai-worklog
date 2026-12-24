@@ -26,6 +26,14 @@
 </section>
 {{ end }}
 
+{{ $wt := where (where site.RegularPages "Section" "posts") "Params.categories" "intersect" (slice "웹툰") }}
+{{ if and $wt (not (partial "featured-webtoon.html" .)) }}
+<section class="bar block">
+  <div class="block-head"><h2>웹툰</h2><a href="{{ (site.GetPage "/webtoon").RelPermalink }}">전체 →</a></div>
+  {{ partial "webtoon-shelf.html" $ }}
+</section>
+{{ end }}
+
 <section class="bar block">
   <div class="block-head"><h2>연재</h2><a href="{{ (site.GetPage "/series").RelPermalink }}">전체 →</a></div>
   {{ partial "series-list.html" . }}

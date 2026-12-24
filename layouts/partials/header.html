@@ -6,8 +6,8 @@
       <span>{{ site.Title }}</span>
     </a>
     <nav>
-      {{ $cur := . }}
-      {{ range partial "menu-items.html" . }}<a href="{{ .url }}"{{ if or (eq $cur.RelPermalink .url) (and (ne .url "/") (hasPrefix $cur.RelPermalink .url)) }} aria-current="page"{{ end }}>{{ .name }}</a>{{ end }}
+      {{ $cur := . }}{{ $wtPage := and .IsPage (partial "is-webtoon.html" .) }}{{ $wtURL := (site.GetPage "/webtoon").RelPermalink }}
+      {{ range partial "menu-items.html" . }}<a href="{{ .url }}"{{ if cond $wtPage (eq .url $wtURL) (or (eq $cur.RelPermalink .url) (and (ne .url "/") (hasPrefix $cur.RelPermalink .url))) }} aria-current="page"{{ end }}>{{ .name }}</a>{{ end }}
     </nav>
   </div>
 </header>

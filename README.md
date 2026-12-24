@@ -167,3 +167,12 @@ Vercel 무료(Hobby) 플랜은 개인용 기준이라, 나중에 수익이 커�
 - 투자 권유 아님 문구: `layouts/partials/invest-disclaimer.html` 한 곳만 고치면 모든 글에 반영.
 - 쿠팡 파트너스 문구: `layouts/partials/coupang-disclosure.html`. 쿠팡 파트너스가 정한 문구를 그대로 쓴다.
 - 닉네임: `hugo.toml`의 `author`, 소개 페이지 `content/about.md`.
+
+## 웹툰 올리기
+
+1. 컷 PNG를 블로그용 JPG로 바꾼다(AI 생성 표시 메타데이터는 그대로 옮겨진다):
+   `python3 tools/webtoon-cuts.py <컷 PNG 폴더> static/images/webtoon/kimceo-04`
+2. 글을 `content/posts/` 에 만들고 머리말에 `categories: ["웹툰"]`, `series: ["김대표, AI 직원을 뽑다"]`, `seriesOrder: 4`, `cutDir: /images/webtoon/kimceo-04` 를 적는다. 선택: `thumbCut`(목록 그림), `shareCut`(공유 미리보기 그림).
+3. 본문에서 컷 자리는 `{{< cut 1 >}}` 처럼 쓴다. 컷이 이어지면 틈 없이 붙는다.
+4. 웹툰 화에는 '창작물·AI 그림' 안내가 자동으로 붙고, 투자 문구는 붙지 않는다. 화 끝에 이전 화·다음 화가 먼저 나온다.
+5. 홈 맨 앞 연재(`data/site.yaml` 의 featuredSeries)가 웹툰이면 첫 화면 오른쪽에 웹툰 카드가 나온다.

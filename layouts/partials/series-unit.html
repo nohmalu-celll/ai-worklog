@@ -1,0 +1,6 @@
+{{/* 이 글이 속한 연재의 번호 단위: data/series.yaml 의 unit (없으면 "편") */}}
+{{ $unit := "편" }}
+{{ with .GetTerms "series" }}{{ $name := (index . 0).LinkTitle }}
+  {{ range hugo.Data.series.series }}{{ if and (eq .name $name) .unit }}{{ $unit = .unit }}{{ end }}{{ end }}
+{{ end }}
+{{ return $unit }}

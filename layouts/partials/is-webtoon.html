@@ -1,0 +1,2 @@
+{{/* 웹툰 화인지: 머리말 cutDir 이 있거나 주제가 '웹툰' */}}
+{{ return (or (ne (.Params.cutDir | default "") "") (in .Params.categories "웹툰")) }}

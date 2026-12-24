@@ -1,0 +1,29 @@
+{{/* 웹툰 연재 카드: 웹툰 주제의 연재마다 1화 컷 그림 + 1화부터 보기 + 최신 화 */}}
+{{ $shown := 0 }}
+<div class="wt-shelf">
+{{ range hugo.Data.series.series }}{{ if eq .category "웹툰" }}{{ $s := . }}
+  {{ $term := site.GetPage (printf "/series/%s" (.name | anchorize)) }}
+  {{ if not $term }}{{ $term = site.GetPage (printf "/series/%s" .name) }}{{ end }}
+  {{ with $term }}{{ $eps := .Pages.ByParam "seriesOrder" }}{{ if $eps }}
+    {{ $shown = add $shown 1 }}
+    {{ $first := index $eps 0 }}{{ $last := index $eps (sub (len $eps) 1) }}
+    {{ $unit := $s.unit | default "화" }}
+    <article class="wt-card">
+      <a class="wt-art" href="{{ $first.RelPermalink }}">
+        {{ with $first.Params.cutDir }}<img src="{{ relURL (printf "%s/cut%02d.jpg" (strings.TrimSuffix "/" (strings.TrimPrefix "/" .)) (int ($first.Params.thumbCut | default 1))) }}" alt="" loading="lazy">{{ end }}
+      </a>
+      <div class="wt-body">
+        <p class="cat">웹툰 · {{ len $eps }}{{ $unit }}</p>
+        <h3><a href="{{ .RelPermalink }}">{{ $s.name }}</a></h3>
+        <p>{{ $s.summary }}</p>
+        <div class="wt-cta">
+          <a class="btn" href="{{ $first.RelPermalink }}">1{{ $unit }}부터 보기</a>
+          {{ if gt (len $eps) 1 }}<a class="btn ghost" href="{{ $last.RelPermalink }}">최신 {{ $last.Params.seriesOrder }}{{ $unit }}</a>{{ end }}
+        </div>
+        <ol class="wt-eps">{{ range $eps }}<li><a href="{{ .RelPermalink }}"><b>{{ .Params.seriesOrder }}{{ $unit }}</b> {{ .Title }}</a></li>{{ end }}</ol>
+      </div>
+    </article>
+  {{ end }}{{ end }}
+{{ end }}{{ end }}
+{{ if eq $shown 0 }}<p class="empty">첫 화를 준비하고 있습니다.</p>{{ end }}
+</div>

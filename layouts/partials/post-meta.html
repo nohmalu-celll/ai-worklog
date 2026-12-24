@@ -1,7 +1,7 @@
 <div class="meta">
   {{ with site.Params.author }}<a class="author" href="{{ "about/" | relURL }}">{{ . }}</a>{{ end }}
   <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006. 1. 2." }}</time>
-  <span>{{ .ReadingTime }}분 읽기</span>
+  {{ if not (partial "is-webtoon.html" .) }}<span>{{ .ReadingTime }}분 읽기</span>{{ end }}
   {{ with .GetTerms "categories" }}{{ range . }}<a class="chip" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}{{ end }}
   {{ if .Draft }}<span class="badge">초안</span>{{ end }}
 </div>

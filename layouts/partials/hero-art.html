@@ -1,12 +1,15 @@
 {{/* 홈 첫 화면 오른쪽: 글이 있으면 최근 글 3개, 아직 없으면 '기록하는 방식' 카드 */}}
 {{ $posts := first 3 (where site.RegularPages "Section" "posts") }}
-{{ if $posts }}
+{{ if partial "featured-webtoon.html" . }}
+<div class="hero-wt">{{ partial "webtoon-shelf.html" . }}</div>
+{{ else if $posts }}
 <div class="log recent">
   <div class="log-head"><i></i><i></i><i></i><span>최근 기록</span></div>
   <ol>
   {{ range $posts }}
+    {{ $u := partial "series-unit.html" . }}
     <li><a href="{{ .RelPermalink }}">
-      <small>{{ with .GetTerms "series" }}{{ (index . 0).LinkTitle }}{{ end }}{{ with .Params.seriesOrder }} · {{ . }}편{{ end }} · {{ .Date.Format "1월 2일" }}</small>
+      <small>{{ with .GetTerms "series" }}{{ (index . 0).LinkTitle }}{{ end }}{{ with .Params.seriesOrder }} · {{ . }}{{ $u }}{{ end }} · {{ .Date.Format "1월 2일" }}</small>
       <strong>{{ .Title }}</strong>
     </a></li>
   {{ end }}

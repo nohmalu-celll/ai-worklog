@@ -2,11 +2,11 @@
   <time class="entry-date" datetime="{{ .Date.Format "2006-01-02" }}"><b>{{ .Date.Format "02" }}</b><span>{{ .Date.Format "2006.01" }}</span></time>
   <div class="entry-body">
     <div class="entry-tags">
-      {{ with .GetTerms "series" }}{{ range . }}<span class="series-tag">{{ .LinkTitle }}{{ with $.Params.seriesOrder }} · {{ . }}편{{ end }}</span>{{ end }}{{ end }}
+      {{ with .GetTerms "series" }}{{ range . }}<span class="series-tag">{{ .LinkTitle }}{{ with $.Params.seriesOrder }} · {{ . }}{{ partial "series-unit.html" $ }}{{ end }}</span>{{ end }}{{ end }}
       {{ if .Draft }}<span class="badge">초안</span>{{ end }}
     </div>
     <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-    {{ with .Params.image }}<img class="thumb" src="{{ relURL (strings.TrimPrefix "/" .) }}" alt="" loading="lazy">{{ end }}
+    {{ with .Params.image }}<img class="thumb" src="{{ relURL (strings.TrimPrefix "/" .) }}" alt="" loading="lazy">{{ else }}{{ with .Params.cutDir }}<img class="thumb" src="{{ relURL (printf "%s/cut%02d.jpg" (strings.TrimSuffix "/" (strings.TrimPrefix "/" .)) (int ($.Params.thumbCut | default 1))) }}" alt="" loading="lazy">{{ end }}{{ end }}
     <p>{{ .Description | default .Summary | plainify | truncate 120 }}</p>
   </div>
 </article>

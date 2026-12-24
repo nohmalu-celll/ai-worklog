@@ -11,11 +11,11 @@
   <a class="series-card{{ if and (eq $i 0) (eq .name $feat) }} featured{{ end }}" {{ with $term }}href="{{ .RelPermalink }}"{{ end }}>
     <div class="series-top">
       <span class="cat">{{ .category }}</span>
-      <span class="count">{{ if $n }}<b>{{ $n }}</b>편{{ else }}{{ .status }}{{ end }}</span>
+      <span class="count">{{ if $n }}<b>{{ $n }}</b>{{ .unit | default "편" }}{{ else }}{{ .status }}{{ end }}</span>
     </div>
     <h3>{{ .name }}</h3>
     <p>{{ .summary }}</p>
-    <span class="more">{{ if $n }}연재 보기 →{{ else }}첫 편 준비 중{{ end }}</span>
+    <span class="more">{{ if $n }}연재 보기 →{{ else }}첫 {{ .unit | default "편" }} 준비 중{{ end }}</span>
   </a>
 {{ end }}{{ end }}
   <div class="series-card ghost">

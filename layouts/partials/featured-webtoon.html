@@ -1,0 +1,8 @@
+{{/* 홈에서 맨 앞에 둘 연재(featuredSeries)가 웹툰이고 1화 이상 있으면 true */}}
+{{ $ok := false }}
+{{ $feat := hugo.Data.site.featuredSeries }}
+{{ range hugo.Data.series.series }}{{ if and (eq .name $feat) (eq .category "웹툰") }}
+  {{ $t := site.GetPage (printf "/series/%s" (.name | anchorize)) }}{{ if not $t }}{{ $t = site.GetPage (printf "/series/%s" .name) }}{{ end }}
+  {{ with $t }}{{ if .Pages }}{{ $ok = true }}{{ end }}{{ end }}
+{{ end }}{{ end }}
+{{ return $ok }}

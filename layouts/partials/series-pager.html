@@ -1,0 +1,19 @@
+{{/* 이전·다음: 연재 글이면 같은 연재 안에서 번호 순서로, 아니면 글 목록 순서로 */}}
+{{ $prev := false }}{{ $next := false }}
+{{ $unit := partial "series-unit.html" . }}
+{{ $inSeries := false }}
+{{ with .GetTerms "series" }}{{ with index . 0 }}
+  {{ $list := .Pages.ByParam "seriesOrder" }}
+  {{ $inSeries = true }}
+  {{ range $i, $p := $list }}{{ if eq $p.RelPermalink $.RelPermalink }}
+    {{ if gt $i 0 }}{{ $prev = index $list (sub $i 1) }}{{ end }}
+    {{ if lt (add $i 1) (len $list) }}{{ $next = index $list (add $i 1) }}{{ end }}
+  {{ end }}{{ end }}
+{{ end }}{{ end }}
+{{ if not $inSeries }}{{ $prev = .PrevInSection }}{{ $next = .NextInSection }}{{ end }}
+{{ $pl := cond $inSeries (printf "이전 %s" $unit) "이전 글" }}
+{{ $nl := cond $inSeries (printf "다음 %s" $unit) "다음 글" }}
+<nav class="pager">
+  {{ with $prev }}<a class="prev" href="{{ .RelPermalink }}"><small>{{ $pl }}</small>{{ with .Params.seriesOrder }}{{ . }}{{ $unit }}. {{ end }}{{ .Title }}</a>{{ end }}
+  {{ with $next }}<a class="next" href="{{ .RelPermalink }}"><small>{{ $nl }}</small>{{ with .Params.seriesOrder }}{{ . }}{{ $unit }}. {{ end }}{{ .Title }}</a>{{ else }}{{ if $inSeries }}<span class="next soon"><small>{{ $nl }}</small>준비 중입니다</span>{{ end }}{{ end }}
+</nav>

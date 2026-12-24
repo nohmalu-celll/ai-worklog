@@ -1,0 +1,8 @@
+{{ define "main" }}
+<header class="page-head"><div class="bar">
+  <p class="kicker">웹툰</p>
+  <h1>{{ .Title }}</h1>
+  {{ with .Description }}<p class="lead">{{ . }}</p>{{ end }}
+</div></header>
+<section class="bar block">{{ partial "webtoon-shelf.html" . }}</section>
+{{ end }}

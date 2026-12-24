@@ -1,0 +1,13 @@
+{{/*
+  웹툰 컷 한 장: {{< cut 1 >}}  →  머리말 cutDir 폴더의 cut01.jpg
+  선택: {{< cut 3 alt="김 과장이 모니터 앞에서 웃는다" ratio="4/5" >}}
+  그림 파일은 그대로 내보낸다(크기 조정·변환 없음). AI 생성 표시 메타데이터를 지우지 않기 위해서다.
+  변환은 올리기 전에 tools/webtoon-cuts.py 로 한다.
+*/}}
+{{ $n := .Get 0 | default (.Get "n") }}
+{{ $dir := .Page.Params.cutDir | default "" }}
+{{ $file := printf "%s/cut%02d.jpg" (strings.TrimSuffix "/" $dir) (int $n) }}
+{{ if not $dir }}{{ warnf "%s: cutDir 머리말이 없어 컷 %v 을 찾을 수 없습니다" .Page.File.Path $n }}{{ end }}
+{{ $ratio := .Get "ratio" | default "16/9" }}
+{{ $alt := .Get "alt" | default (printf "%v번째 컷" $n) }}
+<figure class="cut" style="aspect-ratio:{{ $ratio | safeCSS }}"><img src="{{ relURL (strings.TrimPrefix "/" $file) }}" alt="{{ $alt }}" loading="{{ if le (int $n) 2 }}eager{{ else }}lazy{{ end }}" decoding="async"></figure>
