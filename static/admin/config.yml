@@ -14,6 +14,19 @@ backend:
 site_url: https://offworkceo.com/
 display_url: https://offworkceo.com/
 
+# 관리자 화면 모양: 블로그와 같은 밤의 사무실 색
+app_title: "AI 작업일지 관리자"
+logo:
+  src: /images/icon-512.png
+theme:
+  colors:
+    accent: { light: "#7a4fe0", dark: "#ffc56b" }
+    neutral: "#4b4f9a"
+    background: { light: "#1b1f4d", dark: "#0b0e24" }
+  fonts:
+    body: "Pretendard Variable, Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif"
+  border_radius: 10
+
 media_folder: static/images/uploads
 public_folder: /images/uploads
 
@@ -21,7 +34,11 @@ collections:
   - name: posts
     label: 글
     label_singular: 글
+    description: "웹툰과 글. 초안을 켜 두면 블로그에 안 나와요. 오른쪽(휴대폰은 위쪽 눈 모양 버튼) 미리보기는 블로그와 같은 글꼴·색으로 보여요."
+    icon: edit_note
     folder: content/posts
+    preview_path: "posts/{{year}}/{{month}}/{{fields.slug}}/"
+    preview_path_date_field: date
     create: true
     extension: md
     format: yaml-frontmatter
@@ -35,13 +52,10 @@ collections:
       - { name: title, label: 제목, widget: string }
       - { name: slug, label: "주소 이름 (영문, 예: quant-01-start)", widget: string, required: false, pattern: ['^[a-z0-9-]*$', '영문 소문자, 숫자, - 만 쓸 수 있습니다'] }
       - { name: description, label: "요약 (검색 결과·공유 미리보기에 나옴, 80~150자)", widget: text, required: false }
+      - { name: body, label: 본문, widget: markdown, hint: "휴대폰은 위쪽 눈 모양 버튼을 누르면 블로그처럼 보는 미리보기로 바뀌어요. 웹툰 컷은 툴바 + 에서 「웹툰 컷」으로 넣어요." }
       - { name: draft, label: "초안 (켜 두면 공개 사이트에 안 나옴)", widget: boolean, default: true }
       - { name: date, label: 작성일, widget: datetime, format: "YYYY-MM-DDTHH:mm:ssZ" }
       - { name: publishDate, label: "예약 발행일 (비우면 바로)", widget: datetime, format: "YYYY-MM-DDTHH:mm:ssZ", required: false }
-      - { name: image, label: "대표 이미지 (보통 비워 둠)", widget: image, required: false, hint: "비워 두면 제목으로 공유용 카드를 자동으로 만든다. 넣으면 글 맨 위·목록·공유에 그 그림이 쓰인다." }
-      - { name: cardLines, label: "공유 카드 제목 줄바꿈 (선택)", widget: list, required: false, hint: "줄마다 한 칸. 마지막 줄이 노란색. 비우면 자동" }
-      - { name: cardNote, label: "공유 카드 작은 글 (선택)", widget: string, required: false, hint: "예: 탐색 단계 기록 · 검증 전. 비우면 투자 글은 '개인 연구 기록 · 투자 권유 아님'" }
-      - { name: cardIcons, label: "공유 카드 불 표시 (선택)", widget: string, required: false, hint: "o=켜진 불, x=꺼진 불. 예: xxxoxx. 숫자가 제목의 핵심일 때만" }
       - name: categories
         label: 주제
         widget: select
@@ -67,10 +81,14 @@ collections:
       - { name: tags, label: "태그", widget: list, required: false, hint: "쉼표로 구분" }
       - { name: investDisclaimer, label: "'투자 권유 아님' 문구 넣기 (AI 퀀트 주제는 꺼도 자동으로 들어감)", widget: boolean, default: true }
       - { name: coupangDisclosure, label: "쿠팡 파트너스 문구 넣기 (쿠팡 링크가 있으면 꺼도 자동으로 맨 위에 들어감)", widget: boolean, default: false }
-      - { name: body, label: 본문, widget: markdown }
+      - { name: image, label: "대표 이미지 (보통 비워 둠)", widget: image, required: false, hint: "비워 두면 제목으로 공유용 카드를 자동으로 만든다. 넣으면 글 맨 위·목록·공유에 그 그림이 쓰인다." }
+      - { name: cardLines, label: "공유 카드 제목 줄바꿈 (선택)", widget: list, required: false, hint: "줄마다 한 칸. 마지막 줄이 노란색. 비우면 자동" }
+      - { name: cardNote, label: "공유 카드 작은 글 (선택)", widget: string, required: false, hint: "예: 탐색 단계 기록 · 검증 전. 비우면 투자 글은 '개인 연구 기록 · 투자 권유 아님'" }
+      - { name: cardIcons, label: "공유 카드 불 표시 (선택)", widget: string, required: false, hint: "o=켜진 불, x=꺼진 불. 예: xxxoxx. 숫자가 제목의 핵심일 때만" }
 
   - name: settings
     label: 설정
+    icon: settings
     files:
       - name: site
         label: 사이트 설정
