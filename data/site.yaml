@@ -12,8 +12,8 @@ featuredSeries: "김대표, AI 직원을 뽑다"
 pinned: []
 banner:
   enabled: true
-  text: "웹툰 1·2화 공개 · 3화는 1월 7일(목) 저녁 7시"
-  link: "/posts/2026/12/kimceo-01/"
+  text: "웹툰 「김대표, AI 직원을 뽑다」 연재 중"
+  link: "/webtoon/"
 menu:
   - { name: "웹툰", page: "webtoon" }
   - { name: "글 목록", page: "posts" }
