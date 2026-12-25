@@ -24,7 +24,7 @@ hasCJKLanguage = true
 
   # ── 방문 분석 (하나만 채워도 됨, 공개 빌드에서만 켜짐) ──
   cloudflareAnalyticsToken = "" # Cloudflare Web Analytics 토큰 (무료, 쿠키 없음)
-  ga4Id = ""                    # Google Analytics 4 측정 ID (G-XXXXXXX)
+  ga4Id = "G-J6NKR179KT"                  # Google Analytics 4 측정 ID (G-XXXXXXX)
 
   # ── 좋아요·댓글 Waline (로그인 없이 쓰는 댓글 + 공감 버튼). README '좋아요·댓글' 참고 ──
   [params.waline]
