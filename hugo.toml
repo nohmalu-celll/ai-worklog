@@ -20,7 +20,7 @@ hasCJKLanguage = true
 
   # ── 검색 등록 (값은 각 서비스에서 받은 인증 코드) ──
   googleSiteVerification = ""   # Google Search Console > HTML 태그 > content 값
-  naverSiteVerification = ""    # 네이버 서치어드바이저 > HTML 태그 > content 값
+  naverSiteVerification = "b5506332fa00eaeb285ea6e4ba8252bdc2d2a4ab"  # 네이버 서치어드바이저 > HTML 태그 > content 값
 
   # ── 방문 분석 (하나만 채워도 됨, 공개 빌드에서만 켜짐) ──
   cloudflareAnalyticsToken = "" # Cloudflare Web Analytics 토큰 (무료, 쿠키 없음)
